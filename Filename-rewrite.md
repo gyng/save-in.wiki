@@ -16,3 +16,17 @@ pbs.twimg.com
 .*
 :isodate:_:filename:
 ```
+
+#### Renaming page selections (blobs)
+
+Firefox
+```
+.{8}-.{4}-.{4}-.{12}
+:pageurl:.txt
+```
+
+Chrome
+```
+.{8}-.{4}-.{4}-.{12}.txt
+:pageurl:.txt
+```
