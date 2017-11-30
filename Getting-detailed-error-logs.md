@@ -14,6 +14,10 @@ https://developer.mozilla.org/en-US/Add-ons/Add-on_Debugger
 
 https://developer.chrome.com/extensions/tut_debugging
 
+## Debug information
+
+(>= 2.0.0) Click the `Show debug information` button under the `More options` section on the options page
+
 ## Debug logs
 
 If needed, turn on `Enable debug logging` in options for even more detailed logs.
