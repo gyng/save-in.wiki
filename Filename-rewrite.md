@@ -1,3 +1,19 @@
+## 2.0 syntax
+
+#### Twitter `:large` images
+```
+filename: (.*)(:|-)large
+sourceurl: pbs.twimg.com
+capture: filename
+into: :$1:
+```
+
+#### Add ISO date to filenames
+```
+filename: .*
+into: :isodate:_:filename:
+```
+
 ## Useful filename rewrite rules
 
 The filename rewrite feature is still experimental.
