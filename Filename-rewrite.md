@@ -1,6 +1,7 @@
 #### Twitter `:large` images
 ```
-filename: (.*)(:|-)large
+// Remove :large from Twitter images
+filename: (.*)(:|_)large
 sourceurl: pbs.twimg.com
 capture: filename
 into: :$1:
@@ -8,6 +9,7 @@ into: :$1:
 
 #### Add ISO date to filenames
 ```
+// Add ISO date to filenames
 filename: .*
 into: :isodate:_:filename:
 ```
@@ -21,6 +23,8 @@ cat.jpg               filename: cat.jpg
 pbs.twimg.com         sourceurl: pbs.twimg.com
                       capture: filename
 ```
+
+Chrome users: the replacement character (previously `-`) is now user-configured and defaults to `_`.
 
 ## 1.6
 
