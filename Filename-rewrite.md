@@ -1,5 +1,3 @@
-## 2.0 syntax
-
 #### Twitter `:large` images
 ```
 filename: (.*)(:|-)large
@@ -13,8 +11,18 @@ into: :$1:
 filename: .*
 into: :isodate:_:filename:
 ```
+## Migrating to the new syntax
 
-## Useful filename rewrite rules
+Replace existing rules with matchers. If you are using capture groups (`:$1:`) you need to add a capture clause.
+
+```
+cat.jpg               filename: cat.jpg
+:date:            >   into: :date:
+pbs.twimg.com         sourceurl: pbs.twimg.com
+                      capture: filename
+```
+
+## 1.6
 
 The filename rewrite feature is still experimental.
 
