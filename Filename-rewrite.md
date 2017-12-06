@@ -17,12 +17,12 @@ into: :isodate:_:filename:
 #### Add jpg and mp4 extensions to images and videos without extensions in filename
 ```
 // Matches images with no dot extension in filename
-filename: [^\.]{0,5}$
+filename: ^[^\.]+[^\.]{0,5}$
 mediatype: image
 into: :filename:.jpg
 
 // Matches videos with no dot extension in filename
-filename: [^\.]{0,5}$
+filename: ^[^\.]+[^\.]{0,5}$
 mediatype: video
 into: :filename:.mp4
 ```
