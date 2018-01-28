@@ -26,7 +26,7 @@ filename: ^[^\.]+[^\.]{0,5}$
 mediatype: video
 into: :filename:.mp4
 ```
-#### Add html extensionto all page saves
+#### Add html extension to all page saves
 ```
 // Add .html extension to pages
 context: page
