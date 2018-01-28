@@ -26,49 +26,9 @@ filename: ^[^\.]+[^\.]{0,5}$
 mediatype: video
 into: :filename:.mp4
 ```
-
-## Migrating to the new syntax
-
-Replace existing rules with matchers. If you are using capture groups (`:$1:`) you need to add a capture clause.
-
+#### Add html extensionto all page saves
 ```
-cat.jpg               filename: cat.jpg
-:date:            >   into: :date:
-pbs.twimg.com         sourceurl: pbs.twimg.com
-                      capture: filename
-```
-
-Chrome users: the replacement character (previously `-`) is now user-configured and defaults to `_`.
-
-## 1.6
-
-The filename rewrite feature is still experimental.
-
-Make sure the rules work on both Firefox and Chrome!
-
-#### Twitter `:large` images
-```
-(.*)(:|-)large
-:$1:
-pbs.twimg.com
-```
-
-#### Add ISO date to filename
-```
-.*
-:isodate:_:filename:
-```
-
-#### Renaming page selections (blobs)
-
-Firefox
-```
-.{8}-.{4}-.{4}-.{12}
-:pageurl:.txt
-```
-
-Chrome
-```
-.{8}-.{4}-.{4}-.{12}.txt
-:pageurl:.txt
+// Add .html extension to pages
+context: page
+into: :filename:.html
 ```
