@@ -22,10 +22,10 @@
     }
     ```
 
-    `comment` can be targeted in routing rules with `comment:`. For example, if you set `comment: "foo"`, routing rules with `comment: foo` will match the gesture.
+    `comment` can be targeted in routing rules with `comment:`. For example, if you set `comment: "foo"` in the user script, routing rules with `comment: foo` will match the gesture.
 
     ```
     comment: foo
-    into: ./from-foxy/images/:filename:
+    into: ./from-foxy/:filename:
     ```
 3. Don't forget to set a gesture for the script you just created.
