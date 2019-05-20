@@ -8,7 +8,6 @@
 
     ```js
     const source = data.element.mediaInfo && data.element.mediaInfo.source;
-    const comment = null;
 
     if (source) {
         const payload = {
