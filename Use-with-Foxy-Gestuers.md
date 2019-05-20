@@ -15,7 +15,7 @@
             type: "DOWNLOAD",
             body: {
                 url: source,
-                info: { pageUrl: `${window.location}`, srcUrl: source, comment: null}
+                info: { pageUrl: `${window.location}`, srcUrl: source, comment: null }
             }
         };
 
