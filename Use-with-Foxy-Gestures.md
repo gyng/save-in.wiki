@@ -26,6 +26,6 @@
 
     ```
     comment: foo
-    into: ./from-foxy/images
+    into: ./from-foxy/images/:filename:
     ```
 3. Don't forget to set a gesture for the script you just created.
