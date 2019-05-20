@@ -4,9 +4,7 @@
 
 2. Go to the `User Scripts` tab and create a new gesture.
 
-    You can use the following script as a starter.
-
-    `comment` can be targeted in routing rules with `comment:`. For example, if you set `comment: "foo"`, routing rules with `comment: foo` will match the gesture. `{72d92df5-2aa0-4b06-b807-aa21767545cd}` is the extension ID on Mozilla Addons for save-in.
+    You can use the following script as a starter. `{72d92df5-2aa0-4b06-b807-aa21767545cd}` is the extension ID on Mozilla Addons for save-in.
 
     ```js
     const source = data.element.mediaInfo && data.element.mediaInfo.source;
@@ -23,5 +21,12 @@
 
         browser.runtime.sendMessage("{72d92df5-2aa0-4b06-b807-aa21767545cd}", payload);
     }
+    ```
+
+    `comment` can be targeted in routing rules with `comment:`. For example, if you set `comment: "foo"`, routing rules with `comment: foo` will match the gesture.
+
+    ```
+    comment: foo
+    into: ./from-foxy/images
     ```
 3. Don't forget to set a gesture for the script you just created.
