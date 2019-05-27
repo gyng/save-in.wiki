@@ -1,3 +1,11 @@
+#### Twitter `/media` images
+```
+// Fix Twitter media extensions
+sourceurl: pbs.twimg.com/media/(.*)\?.*format=(.*)&.*
+capture: sourceurl
+into: :$1:.:$2:
+```
+
 #### Twitter `:large` images
 ```
 // Remove :large from Twitter images
