@@ -1,13 +1,14 @@
 #### Twitter `/media` images
-```
+```sass
 // Fix Twitter media extensions
+// https://pbs.twimg.com/media/D7daES-XoAAPyoA?format=jpg&name=large > D7daES-XoAAPyoA.jpg
 sourceurl: pbs.twimg.com/media/(.*)\?.*format=(.*)&.*
 capture: sourceurl
 into: :$1:.:$2:
 ```
 
 #### Twitter `:large` images
-```
+```sass
 // Remove :large from Twitter images
 filename: (.*)(:|_)large
 sourceurl: pbs.twimg.com
@@ -16,14 +17,14 @@ into: :$1:
 ```
 
 #### Add ISO date to filenames
-```
+```sass
 // Add ISO date to filenames
 filename: .*
 into: :isodate:_:filename:
 ```
 
 #### Add jpg and mp4 extensions to images and videos without extensions in filename
-```
+```sass
 // Matches images with no dot extension in filename
 filename: ^[^\.]+[^\.]{0,5}$
 mediatype: image
@@ -35,7 +36,7 @@ mediatype: video
 into: :filename:.mp4
 ```
 #### Add html extension to all page saves
-```
+```sass
 // Add .html extension to pages
 context: page
 into: :filename:.html
