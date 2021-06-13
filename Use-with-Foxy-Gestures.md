@@ -1,6 +1,6 @@
 **External integrations are not officially supported. Please use this at your own risk and without warranty.**
 
-https://user-images.githubusercontent.com/370496/58122209-ac787180-7c3b-11e9-8d52-2c6f0ca231a3.gif
+![](https://user-images.githubusercontent.com/370496/58122209-ac787180-7c3b-11e9-8d52-2c6f0ca231a3.gif)
 
 1. Go to Foxy Gestures's options
 
