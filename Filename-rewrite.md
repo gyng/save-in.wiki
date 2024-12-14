@@ -1,15 +1,15 @@
-#### Twitter `/media` images
+#### X (Twitter) `/media` images
 ```sass
-// Fix Twitter media extensions
+// Fix X (Twitter) media extensions
 // https://pbs.twimg.com/media/D7daES-XoAAPyoA?format=jpg&name=large > D7daES-XoAAPyoA.jpg
 sourceurl: pbs.twimg.com/media/(.*)\?.*format=(.*)&.*
 capture: sourceurl
 into: :$1:.:$2:
 ```
 
-#### Twitter `:large` images
+#### X (Twitter) `:large` images
 ```sass
-// Remove :large from Twitter images
+// Remove :large from X (Twitter) images
 filename: (.*)(:|_)large
 sourceurl: pbs.twimg.com
 capture: filename
