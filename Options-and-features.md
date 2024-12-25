@@ -77,8 +77,9 @@ Full list of options:
 *   **Last Used Context Submenu Item**: Set last used submenu item as a shortcut.
 *   **Add Number Key Shortcuts**: Add number key shortcuts to context submenu items.
 *   **Click To Save**: Enable saving with mouse clicks by holding down the Alt key.
+    - _Hold down Alt (default) and click images or media to save them in the last used directory or default download directory. Injects a script into pages to listen for click events. Not all variables are available when using this._
     *   [ ] Keycode + left, middle, or right click options for saving.
-    - _Hold down Alt (default) and click images or media to save them in the last used directory or default download directory. Injects a script into pages to listen for click events. Not all variables are available when using this. Modifier keycode for click-to-save. Requires page refresh to take effect [keycode.info](http://keycode.info/)._
+    - _Modifier keycode for click-to-save. Requires page refresh to take effect [keycode.info](http://keycode.info/)._
 
 ### More Options
 
