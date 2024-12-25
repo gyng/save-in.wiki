@@ -1,5 +1,3 @@
-Clauses — Save In 
-
 ## Clauses
 
 Clauses are only used in rule definitions for routing and renaming to determine if a download should be renamed or routed.
@@ -33,8 +31,7 @@ Matcher clauses use [regular expression](https://developer.mozilla.org/en-US/doc
 | `sourcedomain:` | `cdn.xyz.com` | Matches the source hostname for media |
 | `sourceurl:` | `http://cdn.xyz.com/pic.jpg` | Matches the source URL for media |
 
-
- Variables — Save In 
+***
 
 ## Variables
 
