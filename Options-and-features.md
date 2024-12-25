@@ -44,7 +44,7 @@ Full list of options:
 
 ### Dynamic Downloads (Advanced)
 [📓 Variable List](https://github.com/gyng/save-in/wiki/Variable-list) [📓 Clause List](https://github.com/gyng/save-in/wiki/Clause-list)
- #### **❓Guide: Rename and route downloads**
+ #### **❓Guide: Rename and route downloads** ([Templates](https://github.com/gyng/save-in/wiki/Filename-rewrite))
 ![image](https://github.com/user-attachments/assets/08ac1a88-2469-4d63-8e54-c7d959317e98)
 
 *   **Rename and Route Downloads**: Automate file routing or renaming.
@@ -57,7 +57,7 @@ Full list of options:
 *   **Show Notification on Successful Download**: Notification when a download succeeds.
 *   **Show Notification on Failed Download**: Notification on download failure.
 *   **Show Notification on Rule Match**: Notification when a rule matches.
-*   **Show Notification When a Link Is Downloaded Instead of Source**: Notification when a link is downloaded instead of the source.
+*   **Show Notification When a Link was Downloaded Instead of the Source**: Notification when a link is downloaded instead of the source.
 *   **Close Notifications Early After ms**: Option to close notifications early (set time in milliseconds).
 
 ### Save As Shortcuts
