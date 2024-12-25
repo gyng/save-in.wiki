@@ -54,11 +54,11 @@ Full list of options:
 
 ### Notifications
 
-*   **Show Notification on Successful Download**: Notification when a download succeeds.
-*   **Show Notification on Failed Download**: Notification on download failure.
-*   **Show Notification on Rule Match**: Notification when a rule matches.
-*   **Show Notification When a Link was Downloaded Instead of the Source**: Notification when a link is downloaded instead of the source.
-*   **Close Notifications Early After ms**: Option to close notifications early (set time in milliseconds).
+*   **Show notification on successful download**
+*   **Show notification on failed download**
+*   **Show notification on rule match**: Notification when a rule matches.
+*   **Show notification When a link was downloaded instead of the source**
+*   **Close notifications early after ms**: Option to close notifications early (set time in milliseconds).
 
 ### Save As Shortcuts
 
@@ -67,7 +67,7 @@ Full list of options:
     *   Mac `.url`
     *   Windows `.url`
     *   Freedesktop `.desktop`
-*   **Save Media/Links/Pages/Tabs as Shortcuts**: Save media, links, pages, or tabs as shortcuts instead of regular files.
+*   **Save Media/Links/Pages/Tabs as shortcuts**: Save media, links, pages, or tabs as shortcuts instead of regular files.
 *   **Save Tabs as Shortcuts** (right-click tab, Firefox only).
 
 ### Keyboard Shortcuts
