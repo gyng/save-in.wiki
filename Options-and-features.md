@@ -78,7 +78,7 @@ Full list of options:
 *   **Add Number Key Shortcuts**: Add number key shortcuts to context submenu items.
 *   **Click To Save**: Enable saving with mouse clicks by holding down the Alt key.
     *   [ ] Keycode + left, middle, or right click options for saving.
-    - _Hold down Alt (default) and click images or media to save them in the last used directory or default download directory. Injects a script into pages to listen for click events. Not all variables are available when using this. Requires page refresh to take effect._
+    - _Hold down Alt (default) and click images or media to save them in the last used directory or default download directory. Injects a script into pages to listen for click events. Not all variables are available when using this. Modifier keycode for click-to-save. Requires page refresh to take effect [keycode.info](http://keycode.info/)._
 
 ### More Options
 
@@ -86,11 +86,11 @@ Full list of options:
     - _0 = no truncation_
 *   **Replace Invalid Characters**: Set a replacement character for invalid characters in filenames.
     - _Leave blank to delete. Invalid replacement characters are ignored._
-*   **Enable Fetching via Content Script** (Firefox only): Fetch files using a content script (useful for bypassing server-side protections).
+*   **Enable fetching via content script** (Firefox only): Fetch files using a content script (useful for bypassing server-side protections).
     - _Do not enable this if you have no problems downloading. Download from the content page and not the extension, sending headers from the page itself. Some sites (eg. pixiv.net) require this to bypass server-side protections. Slower and prone to failure. Success/failure notifications do not work in this mode. Requires page refresh to take effect._ 
-*   **Enable Fetching via Fetch API** (Firefox only): Use the HTML Fetch API for downloading (useful for sites incompatible with the browser's Downloads API).
+*   **Enable fetching via Fetch API** (Firefox only): Use the HTML Fetch API for downloading (useful for sites incompatible with the browser's Downloads API).
     - _Do not enable this if you have no problems downloading. Download using HTML Fetch API instead of the browser’s Downloads API for extensions. Some sites (eg. Instagram) are incompatiable with Firefox’s Downloads API._
-*   **Set the "Referer" Header to Page URL if Missing**: Modify the "Referer" header for certain downloads.
+*   **Set the "Referer" header to page URL if it is missing**: Modify the "Referer" header for certain downloads.
 *   **Set Referer Headers for the Following Sites**: Whitelist match patterns for sites that should modify headers. Whitelist of match patterns to match against. One per line. Headers will only be modified for downloads (source URLs) that match this whitelist. [MDN: Match patterns](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)
     - _Do not enable this if you have no problems downloading, and try using the content script option before this. Some sites (eg. pixiv.net) check HTTP Referer headers on the server. Enabling this will set the HTTP Referer header to the page URL if it does not already exist._
         
@@ -98,4 +98,4 @@ Full list of options:
 ### Settings
 
 *   **Import & Export settings**: Import or export current settings for backup or sharing.
-*   **Enable Debug Logging**: Enable detailed logging for debugging purposes.
+*   **Enable debug logging**: Enable detailed logging for debugging purposes.
