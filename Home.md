@@ -6,6 +6,8 @@ Welcome to the Save in... Extension Wiki!
 
 Save in... is a browser extension designed to enhance download management. It allows users to dynamically route downloads into pre-defined directories, rename files, and customize saving behaviors. This extension supports features like submenu creation and dynamic templates for renaming and routing.
 
+Available on [Chrome Web Store](https://chrome.google.com/webstore/detail/save-in%E2%80%A6/jpblofcpgfjikaapfedldfeilmpgkedf) or on [Firefox Addons](https://addons.mozilla.org/en-US/firefox/addon/save-in).
+
 ***
 
 
