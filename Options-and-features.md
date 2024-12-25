@@ -2,7 +2,7 @@ Full list of options:
 
 ### Downloads
 
-   📓 [Variables list](https://github.com/gyng/save-in/wiki/Variable-list)
+   📓 [Variables list](https://github.com/gyng/save-in/wiki/Clause-and-Variable-list)
 
  #### **❓Guide: Create menu items**
 
@@ -43,7 +43,7 @@ Full list of options:
 *   **Uniquify Overwrite Prompt**: Prompt when encountering a duplicate filename (Chrome).
 
 ### Dynamic Downloads (Advanced)
-[📓 Variable List](https://github.com/gyng/save-in/wiki/Variable-list) [📓 Clause List](https://github.com/gyng/save-in/wiki/Clause-list)
+[📓 Variable List](https://github.com/gyng/save-in/wiki/Clause-and-Variable-list) [📓 Clause List](https://github.com/gyng/save-in/wiki/Clause-and-Variable-list)
  #### **❓Guide: Rename and route downloads** ([Templates](https://github.com/gyng/save-in/wiki/Filename-rewrite))
 ![image](https://github.com/user-attachments/assets/08ac1a88-2469-4d63-8e54-c7d959317e98)
 
