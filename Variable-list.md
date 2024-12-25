@@ -24,7 +24,7 @@ Usable everywhere
 | `:sourceurl:` | http://xyz.com/pic.jpg | URL of the source |
 | `:pagedomain:` | xyz.com | Hostname of the page |
 | `:pagetitle:` | My Webpage Title! | Title of the page |
-| `:linktext:` | Direct link to image | Firefox Text of the link, or `title` attribute of element |
+| `:linktext:` | Direct link to image | [Firefox] Text of the link, or `title` attribute of element |
 | `:selectiontext:` | A swan created using | The currently selected text on the page |
 | `:naivefilename:` | file.jpg | The naive filename (URL-based). Use the routing feature if this fails. |
 | `:naivefileext:` | jpg | The naive file (URL-based). Use the routing feature if this fails. |
