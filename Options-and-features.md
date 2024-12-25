@@ -4,7 +4,7 @@ Full list of options:
 
    📓 [Variables list](https://github.com/gyng/save-in/wiki/Variable-list)
 
-   **❓Guide: Create menu items**
+ #### **❓Guide: Create menu items**
 
    ![image](https://github.com/user-attachments/assets/beec6e4c-8f07-4ad2-80f7-15f4ddfc2a27)
 
@@ -12,7 +12,7 @@ Full list of options:
 *   **Submenus**: Settings for creating submenus.
 *   **Saving outside the default download directory**: Options to save files outside the default download location.
 
-**❓Guide: Saving outside the default download directory**
+ #### **❓Guide: Saving outside the default download directory**
 > The WebExtensions API does not allow files to be saved outside of the default download directory. A [symlink](https://en.wikipedia.org/wiki/Symbolic_link) inside the default download directory can be used to get around this limitation.
 >
 > Invalid paths ( `..` and `/`) are ignored. Files and directories with leading dots ( `foo/.hidden`) are considered invalid by Firefox and Chrome.
