@@ -56,6 +56,23 @@ Manifest V3 changes how Firefox treats **host permissions** — the sites an ext
 
 This was verified directly against Firefox's own permission store: installing 3.7.3 (MV2) and then updating to the MV3 build (same add-on ID) leaves `<all_urls>` **granted**, with the add-on active and no permission prompt shown. A control confirmed the update path *preserves* rather than *re-grants* — revoking `<all_urls>` and then updating to a higher version keeps it revoked — so the carried-over grant is a genuine migration of the prior MV2 permission, not an install-time default. (A brand-new install on a pre-127 Firefox is the only case that starts out un-granted; it does not affect anyone upgrading from a current version.)
 
+## Chrome host permissions and upgrades
+
+Chrome does not use Firefox's opt-in model: host permissions declared in the manifest are **granted by default**. A user can optionally narrow site access (Chrome's *runtime host permissions* — "on all sites" / "on specific sites" / "on click"), but an extension that requests `<all_urls>` defaults to full access. There is no "disabled by default" state to work around.
+
+The upgrade risk on Chrome is instead **permission-warning escalation**: when a Web Store update requests a set of warning-triggering permissions that is a *superset* of the previous version's, Chrome disables the extension until the user re-approves. If the warnings are the same or a subset, the update applies silently. The MV2 → MV3 change does not escalate:
+
+| Permission | MV2 3.7.3 | MV3 4.0.0 | Warning change |
+| --- | --- | --- | --- |
+| `<all_urls>` | `permissions` | `host_permissions` | same "all sites" warning — only the manifest key moved |
+| `tabs`, `downloads` | warned | warned | none |
+| `declarativeNetRequestWithHostAccess` | — | added | none (uses existing host access) |
+| `offscreen` | — | added | none |
+
+So the update applies without disabling and the existing site-access grant carries over. (Chrome force-disabled the MV2 build during the MV2 sunset; publishing MV3 re-enables it on auto-update.)
+
+Unlike Firefox, this can't be reproduced locally with fidelity — Chrome's update-permission behavior lives only in the Web Store pipeline (unpacked/CDP loads grant everything and skip the escalation logic). What *is* verified locally is that the MV3 build loads and runs on Chrome (the `chrome` end-to-end suite). The authoritative check for the update itself is the Chrome Web Store Developer Dashboard, which flags at upload time if a new version adds permissions that would trigger re-approval.
+
 ## User-visible notes
 
 - Nothing to reconfigure — settings and menus carry over.
