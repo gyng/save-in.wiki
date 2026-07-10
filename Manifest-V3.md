@@ -13,7 +13,7 @@ Save in **4.0.0** is a Manifest V3 extension on both Firefox and Chrome, from a 
 
 - **Chrome removed Manifest V2.** Chrome disabled MV2 extensions, so an MV3 build is required to stay on the Chrome Web Store. This was the forcing reason.
 - **One manifest for both browsers.** Firefox supports MV3 too, so a single MV3 `manifest.json` now serves Firefox and Chrome instead of a per-browser setup — less divergence to maintain.
-- **Lower idle cost.** The non-persistent background sleeps when unused. The trade-off is that in-memory state is lost on restart, so the download-tracking state is persisted to session storage (below).
+- **AI got good enough to maintain unmaintainable legacy software** — I wouldn't have had the time to untangle this mess otherwise.
 
 ## Requirements
 
@@ -53,7 +53,3 @@ WebExtension features removed or changed in Manifest V3, and how Save in adapts:
 - Nothing to reconfigure — settings and menus carry over.
 - The **Referer** feature uses different engine internals per browser but the same option and site whitelist.
 - Downloads via the **Fetch API** fallback go through an [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen) on Chrome — it has a DOM and `createObjectURL`, so large fetched files become a blob URL instead of being base64-buffered into a `data:` URL. If the offscreen document can't be created, it falls back to the `data:` URL path. Firefox event pages have `createObjectURL` directly, so no offscreen document is needed.
-
-## Contributing
-
-The MV3 rules (synchronous listener registration, no `window`/DOM in the worker, keeping the two background file lists in sync) are documented in [AGENTS.md](https://github.com/gyng/save-in/blob/master/AGENTS.md).
