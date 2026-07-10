@@ -84,6 +84,8 @@ Only usable when routing and rewriting filenames
 | `:counter:` | 1, 2, 3… | Advances once per saved download; persists across restarts. View/reset in More Options → Counter |
 | `:mime:`, `:contenttype:` | image/jpeg | The server's Content-Type (via a HEAD request) |
 | `:mimeext:` | jpg | File extension derived from the Content-Type (for extensionless URLs) |
+| `:sha256:` | ba7816bf… | SHA-256 of the file's content, lowercase hex, for content-addressed / deduplicated names. **Downloads the file to hash it** (extra bandwidth + a delay); skipped for very large files, blank if it can't be fetched |
+| `:finalurl:`, `:redirecturl:` | https://cdn.…/file.jpg | The URL after following redirects (same HEAD as `:mime:`) |
 | `:$1:`, `:$2:`… |     | Capture group where `1` = the n th capture group |
 
 > Note: a literal `.` before a variable is trimmed from path segments, so put `:mimeext:` / `:fileext:` right after `:filename:` or use them as a directory (`by-type/:mimeext:/`).
