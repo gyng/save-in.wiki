@@ -30,7 +30,7 @@ Older browsers are not supported. If downloads stop working after an update, che
 
 | Feature | Firefox (event page) | Chrome (service worker) |
 | --- | --- | --- |
-| Referer header | blocking `webRequest` | `declarativeNetRequest` session rule |
+| Referer header | `declarativeNetRequest` session rule | `declarativeNetRequest` session rule (same) |
 | Blob downloads | `URL.createObjectURL` (event pages have a DOM) | `createObjectURL` in an [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen); base64 `data:` URL if unavailable |
 
 See **[[Firefox vs Chrome]]** for the full per-browser breakdown.
@@ -42,7 +42,7 @@ WebExtension features removed or changed in Manifest V3, and how Save in adapts:
 | Removed / changed | Replacement | In Save in |
 | --- | --- | --- |
 | Persistent background page | Non-persistent service worker (Chrome) / event page (Firefox) | Download-tracking state persisted to session storage |
-| Blocking `webRequest` (Chrome only) | `declarativeNetRequest` | Referer header uses `declarativeNetRequestWithHostAccess` on Chrome, blocking `webRequest` on Firefox |
+| Blocking `webRequest` (Chrome only) | `declarativeNetRequest` | Referer header uses a `declarativeNetRequest` session rule on **both** browsers; `webRequest`/`webRequestBlocking` are no longer requested (Chrome MV3 restricts `webRequestBlocking` to policy-installed extensions) |
 | `runtime.getBackgroundPage()` | Messaging (`runtime.sendMessage`) | The options page talks to the background over messages |
 | `window` / `document` / `URL.createObjectURL` in the background (Chrome) | [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen); data-URL fallback | Large fetched files get a blob URL from an offscreen document; base64 `data:` URL if it is unavailable |
 | Cross-origin `fetch` from content scripts | Background `fetch` (host permission) | **Fetch via content script** deprecated → use **Fetch via Fetch API** |
