@@ -52,15 +52,26 @@ Usable everywhere
 | `:hour:` | 13  | Current hour (24-hour) |
 | `:minute:` | 46  | Current minute |
 | `:second:` | 05  | Current second |
+| `:weekday:` | friday | Day of week (English) |
+| `:monthname:` | july | Month name (English) |
+| `:ampm:` | pm | am or pm (local time) |
+| `:isoweek:` | 28 | ISO-8601 week number (`:week:` also works) |
 | `:pageurl:` | https://xyz.com/abc | URL of the page |
-| `:sourcedomain:` | cdn.xyz.com | Hostname of the source |
-| `:sourceurl:` | http://xyz.com/pic.jpg | URL of the source |
 | `:pagedomain:` | xyz.com | Hostname of the page |
+| `:pagerootdomain:` | xyz.com | Page hostname without subdomains |
 | `:pagetitle:` | My Webpage Title! | Title of the page |
+| `:pagetitleslug:` | my-webpage-title | Page title, lowercased and dashed |
+| `:pagetitlesnake:` | my_webpage_title | Page title, lowercased with underscores |
+| `:sourceurl:` | http://xyz.com/pic.jpg | URL of the source |
+| `:sourcedomain:` | cdn.xyz.com | Hostname of the source |
+| `:sourcerootdomain:` | xyz.com | Source hostname without subdomains |
+| `:sourcepath:` | img_gallery_pic.jpg | Path of the source URL (separators sanitized) |
+| `:tld:` | com | Last label of the source hostname |
 | `:linktext:` | Direct link to image | [Firefox] Text of the link, or `title` attribute of element |
 | `:selectiontext:` | A swan created using | The currently selected text on the page |
 | `:naivefilename:` | file.jpg | The naive filename (URL-based). Use the routing feature if this fails. |
-| `:naivefileext:` | jpg | The naive file (URL-based). Use the routing feature if this fails. |
+| `:naivefileext:` | jpg | The naive file extension (URL-based). Use the routing feature if this fails. |
+| `:uuid:` | f47ac10b-…-0e02b2c3d479 | A random v4 UUID, unique per use |
 
 ### Routing and Filenames Only
 
@@ -70,7 +81,12 @@ Only usable when routing and rewriting filenames
 | --- | --- | --- |
 | `:filename:` | my\_image.jpg | Full actual filename (after Content-Disposition) |
 | `:fileext:` | jpg | File extension, if available |
+| `:counter:` | 1, 2, 3… | Advances once per saved download; persists across restarts. View/reset in More Options → Counter |
+| `:mime:`, `:contenttype:` | image/jpeg | The server's Content-Type (via a HEAD request) |
+| `:mimeext:` | jpg | File extension derived from the Content-Type (for extensionless URLs) |
 | `:$1:`, `:$2:`… |     | Capture group where `1` = the n th capture group |
+
+> Note: a literal `.` before a variable is trimmed from path segments, so put `:mimeext:` / `:fileext:` right after `:filename:` or use them as a directory (`by-type/:mimeext:/`).
 
 ### Decorative
 

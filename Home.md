@@ -10,6 +10,12 @@ Available on [Chrome Web Store](https://chrome.google.com/webstore/detail/save-i
 
 ***
 
+## Version 4 (Manifest V3)
+
+Save in 4.0.0 is a Manifest V3 extension on both Firefox 121+ and Chrome 121+ — see **[[Manifest V3]]**. Highlights: a **History** tab, new variables (`:counter:`, `:uuid:`, `:mime:`/`:mimeext:`), a supported external/config API, and experimental **AI-agent tools** — see **[[Integrations]]**.
+
+***
+
 
 ## Key Features
 

@@ -60,6 +60,11 @@ Full list of options:
 *   **Show notification When a link was downloaded instead of the source**
 *   **Close notifications early after ms**: Option to close notifications early (set time in milliseconds).
 
+### History
+
+*   A log of saved downloads: time, status (with an open-folder button), type, whether a rule renamed/routed it, file, folder, and source. Sortable, filterable, paginated, and stored locally on this device.
+*   Raw JSON stays available at the bottom for import/inspection.
+
 ### Save As Shortcuts
 
 *   **Save Shortcuts as**: Save as different shortcut types:
@@ -87,14 +92,18 @@ Full list of options:
     - _0 = no truncation_
 *   **Replace Invalid Characters**: Set a replacement character for invalid characters in filenames.
     - _Leave blank to delete. Invalid replacement characters are ignored._
-*   **Enable fetching via content script** (Firefox only): Fetch files using a content script (useful for bypassing server-side protections).
-    - _Do not enable this if you have no problems downloading. Download from the content page and not the extension, sending headers from the page itself. Some sites (eg. pixiv.net) require this to bypass server-side protections. Slower and prone to failure. Success/failure notifications do not work in this mode. Requires page refresh to take effect._ 
-*   **Enable fetching via Fetch API** (Firefox only): Use the HTML Fetch API for downloading (useful for sites incompatible with the browser's Downloads API).
-    - _Do not enable this if you have no problems downloading. Download using HTML Fetch API instead of the browser’s Downloads API for extensions. Some sites (eg. Instagram) are incompatiable with Firefox’s Downloads API._
+*   **Retry failed downloads in the background** (on by default): When a download fails with a network or server error, retry it once by fetching in the background before reporting failure. Referer rules are applied to the retry.
+*   **Enable fetching via Fetch API**: Download using the HTML Fetch API instead of the browser's Downloads API. Works on both Firefox and Chrome; some sites (eg. Instagram) are incompatible with the Downloads API. On Chrome, large downloads are buffered in memory first.
+    - _Do not enable this if you have no problems downloading._
+*   **Enable fetching via content script** (Firefox only, **deprecated**): Under Manifest V3 content scripts can no longer make cross-origin requests, so this rarely works. Use **Enable fetching via Fetch API** instead.
 *   **Set the "Referer" header to page URL if it is missing**: Modify the "Referer" header for certain downloads.
 *   **Set Referer Headers for the Following Sites**: Whitelist match patterns for sites that should modify headers. Whitelist of match patterns to match against. One per line. Headers will only be modified for downloads (source URLs) that match this whitelist. [MDN: Match patterns](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)
     - _Do not enable this if you have no problems downloading, and try using the content script option before this. Some sites (eg. pixiv.net) check HTTP Referer headers on the server. Enabling this will set the HTTP Referer header to the page URL if it does not already exist._
         
+
+*   **Counter**: The current value of the `:counter:` variable, with a reset button.
+*   **External API**: The extension ID, live API version/capabilities, and a copy-paste snippet — see [[Integrations]].
+*   **AI agent tools** (experimental): In a [WebMCP](https://developer.chrome.com/docs/ai/webmcp)-capable browser, tools an AI agent can call to configure Save in — see [[Integrations]].
 
 ### Settings
 
