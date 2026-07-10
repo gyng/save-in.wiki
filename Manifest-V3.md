@@ -22,7 +22,9 @@ Older browsers are not supported. If downloads stop working after an update, che
 | Feature | Firefox (event page) | Chrome (service worker) |
 | --- | --- | --- |
 | Referer header | blocking `webRequest` | `declarativeNetRequest` session rule |
-| Blob downloads | `URL.createObjectURL` | base64 `data:` URL fallback |
+| Blob downloads | `URL.createObjectURL` (event pages have a DOM) | `createObjectURL` in an [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen); base64 `data:` URL if unavailable |
+
+See **[[Firefox vs Chrome]]** for the full per-browser breakdown.
 
 ## Deprecations and removals
 
@@ -33,7 +35,7 @@ WebExtension features removed or changed in Manifest V3, and how Save in adapts:
 | Persistent background page | Non-persistent service worker (Chrome) / event page (Firefox) | Download-tracking state persisted to session storage |
 | Blocking `webRequest` (Chrome only) | `declarativeNetRequest` | Referer header uses `declarativeNetRequestWithHostAccess` on Chrome, blocking `webRequest` on Firefox |
 | `runtime.getBackgroundPage()` | Messaging (`runtime.sendMessage`) | The options page talks to the background over messages |
-| `window` / `document` / `URL.createObjectURL` in the background (Chrome) | data-URL fallback; [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen) | Blob downloads use the data-URL fallback (offscreen planned) |
+| `window` / `document` / `URL.createObjectURL` in the background (Chrome) | [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen); data-URL fallback | Large fetched files get a blob URL from an offscreen document; base64 `data:` URL if it is unavailable |
 | Cross-origin `fetch` from content scripts | Background `fetch` (host permission) | **Fetch via content script** deprecated → use **Fetch via Fetch API** |
 | Remotely hosted code | Bundled only | N/A — all sources are first-party and unminified |
 
@@ -41,7 +43,7 @@ WebExtension features removed or changed in Manifest V3, and how Save in adapts:
 
 - Nothing to reconfigure — settings and menus carry over.
 - The **Referer** feature uses different engine internals per browser but the same option and site whitelist.
-- Very large downloads via the **Fetch API** fallback are currently held in memory on Chrome (a service worker has no `createObjectURL`, so the blob is base64-encoded into a `data:` URL); prefer it only for sites that need it. A planned fix uses Chrome's [Offscreen Documents](https://developer.chrome.com/docs/extensions/reference/api/offscreen) API — an offscreen page has a DOM and `createObjectURL`, so large fetched files can be turned into a blob URL and saved without base64 buffering.
+- Downloads via the **Fetch API** fallback go through an [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen) on Chrome — it has a DOM and `createObjectURL`, so large fetched files become a blob URL instead of being base64-buffered into a `data:` URL. If the offscreen document can't be created, it falls back to the `data:` URL path. Firefox event pages have `createObjectURL` directly, so no offscreen document is needed.
 
 ## Contributing
 
