@@ -40,3 +40,9 @@ Available on [Chrome Web Store](https://chrome.google.com/webstore/detail/save-i
 ### Dynamic Downloads
 - **Filename Routing**: Route files to specific folders based on patterns.
 - **Renaming Templates**: Use templates to dynamically rename files.
+
+***
+
+## Integrations
+
+Drive Save in from other extensions, scripts, or AI agents (WebMCP): see **[[Integrations]]**.
