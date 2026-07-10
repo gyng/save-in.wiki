@@ -6,7 +6,7 @@ Clauses are only used in rule definitions for routing and renaming to determine 
 
 |     |     |     |
 | --- | --- | --- |
-| `into:` | `:fileext:/foo` | [**Required**] Routes downloads to, or rewrites download filenames into the given pattern |
+| `into:` | `:fileext:/foo` | [**Required**] Routes downloads to, or rewrites download filenames into the given pattern. End with a `/` to route into a folder **without** renaming — the file keeps its own name (e.g. `into: pdfs/`) |
 | `capture:` | `pageurl` `pageurl,sourceurl` | [**Optional**] Selects the matcher for regex capture group variables ( `:$1:`, `:$2:`…). Split multiple capture targets with a `,`. |
 
 ### Matchers
