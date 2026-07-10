@@ -48,6 +48,14 @@ WebExtension features removed or changed in Manifest V3, and how Save in adapts:
 | Cross-origin `fetch` from content scripts | Background `fetch` (host permission) | **Fetch via content script** deprecated → use **Fetch via Fetch API** |
 | Remotely hosted code | Bundled only | N/A — all sources are first-party and unminified |
 
+## Firefox host permissions and upgrades
+
+Manifest V3 changes how Firefox treats **host permissions** — the sites an extension may access (Save in requests `<all_urls>`, needed for the Referer feature and click-to-save). Under MV2 a required host permission was granted at install and could not be revoked without uninstalling. Under MV3 host permissions are **opt-in and revocable** at any time from `about:addons`. Early Firefox MV3 (before Firefox 127) did not even show them in the install prompt, so a freshly installed extension could sit silently unable to access pages. Since **Firefox 127** (June 2024) host permissions are shown in the install prompt and granted when the user accepts.
+
+**Upgrading from the last MV2 release (3.7.3) does not lose host access.** When Firefox updates an extension it *preserves* the existing permission state and migrates a previously-granted MV2 required host permission into MV3's granted-origins store. The update applies with no prompt and the extension stays enabled — nothing to re-grant.
+
+This was verified directly against Firefox's own permission store: installing 3.7.3 (MV2) and then updating to the MV3 build (same add-on ID) leaves `<all_urls>` **granted**, with the add-on active and no permission prompt shown. A control confirmed the update path *preserves* rather than *re-grants* — revoking `<all_urls>` and then updating to a higher version keeps it revoked — so the carried-over grant is a genuine migration of the prior MV2 permission, not an install-time default. (A brand-new install on a pre-127 Firefox is the only case that starts out un-granted; it does not affect anyone upgrading from a current version.)
+
 ## User-visible notes
 
 - Nothing to reconfigure — settings and menus carry over.
