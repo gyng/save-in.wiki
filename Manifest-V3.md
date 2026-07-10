@@ -2,6 +2,15 @@ Save in **4.0.0** is a Manifest V3 extension on both Firefox and Chrome, from a 
 
 ## Why Manifest V3
 
+
+>Dear developer,
+>
+>We’re concluding the transition to Chrome Manifest V3 with the removal of all remaining Manifest V2 extensions from the Chrome Web Store on August 31, 2026.
+>
+>(…)
+>
+>– The Chrome Web Store Team
+
 - **Chrome removed Manifest V2.** Chrome disabled MV2 extensions, so an MV3 build is required to stay on the Chrome Web Store. This was the forcing reason.
 - **One manifest for both browsers.** Firefox supports MV3 too, so a single MV3 `manifest.json` now serves Firefox and Chrome instead of a per-browser setup — less divergence to maintain.
 - **Lower idle cost.** The non-persistent background sleeps when unused. The trade-off is that in-memory state is lost on restart, so the download-tracking state is persisted to session storage (below).
