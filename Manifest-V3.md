@@ -18,7 +18,7 @@ Save in **4.0.0** is a Manifest V3 extension on both Firefox and Chrome, from a 
 ## Requirements
 
 - **Firefox 121+** — runs the background as an **event page** (`background.scripts`).
-- **Chrome / Edge 121+** — runs the background as a **service worker** (`background.service_worker`).
+- **Chrome / Edge 123+** — runs the background as a **service worker** (`background.service_worker`).
 
 Older browsers are not supported. If downloads stop working after an update, check your browser version first.
 
@@ -45,7 +45,7 @@ WebExtension features removed or changed in Manifest V3, and how Save in adapts:
 | Blocking `webRequest` (Chrome only) | `declarativeNetRequest` | Referer header uses a `declarativeNetRequest` session rule on **both** browsers; `webRequest`/`webRequestBlocking` are no longer requested (Chrome MV3 restricts `webRequestBlocking` to policy-installed extensions) |
 | `runtime.getBackgroundPage()` | Messaging (`runtime.sendMessage`) | The options page talks to the background over messages |
 | `window` / `document` / `URL.createObjectURL` in the background (Chrome) | [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen); data-URL fallback | Large fetched files get a blob URL from an offscreen document; base64 `data:` URL if it is unavailable |
-| Cross-origin `fetch` from content scripts | Background `fetch` (host permission) | **Fetch via content script** deprecated → use **Fetch via Fetch API** |
+| Cross-origin `fetch` from content scripts | Background `fetch` (host permission) | The old **Fetch via content script** option was **removed**; downloads that need the extension to fetch the bytes use **Fetch via Fetch API** (a background fetch) |
 | Remotely hosted code | Bundled only | N/A — all sources are first-party and unminified |
 
 ## Firefox host permissions and upgrades
