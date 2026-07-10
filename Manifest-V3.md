@@ -24,6 +24,19 @@ Older browsers are not supported. If downloads stop working after an update, che
 | Referer header | blocking `webRequest` | `declarativeNetRequest` session rule |
 | Blob downloads | `URL.createObjectURL` | base64 `data:` URL fallback |
 
+## Deprecations and removals
+
+WebExtension features removed or changed in Manifest V3, and how Save in adapts:
+
+| Removed / changed | Replacement | In Save in |
+| --- | --- | --- |
+| Persistent background page | Non-persistent service worker (Chrome) / event page (Firefox) | Download-tracking state persisted to session storage |
+| Blocking `webRequest` (Chrome only) | `declarativeNetRequest` | Referer header uses `declarativeNetRequestWithHostAccess` on Chrome, blocking `webRequest` on Firefox |
+| `runtime.getBackgroundPage()` | Messaging (`runtime.sendMessage`) | The options page talks to the background over messages |
+| `window` / `document` / `URL.createObjectURL` in the background (Chrome) | data-URL fallback; [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen) | Blob downloads use the data-URL fallback (offscreen planned) |
+| Cross-origin `fetch` from content scripts | Background `fetch` (host permission) | **Fetch via content script** deprecated → use **Fetch via Fetch API** |
+| Remotely hosted code | Bundled only | N/A — all sources are first-party and unminified |
+
 ## User-visible notes
 
 - Nothing to reconfigure — settings and menus carry over.
