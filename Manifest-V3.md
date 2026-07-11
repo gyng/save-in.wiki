@@ -25,7 +25,7 @@ Older browsers are not supported. If downloads stop working after an update, che
 ## What changed
 
 - One MV3 manifest serves both browsers; each ignores the other's `background` key.
-- The background is **non-persistent** on both — it sleeps when idle and wakes on events. In-flight downloads, the pending counter, and the recovery filename are persisted to session storage so a mid-download restart still fires notifications and keeps the routed name.
+- The background is **non-persistent** on both — it sleeps when idle and wakes on events. Everything a download needs across a restart lives in one per-download record in session storage (its routed filename, retry info, history link, and whether it is still being watched for a notification), so a mid-download worker restart still fires the completion toast and records history. The in-memory copy is only a mirror, rebuilt from session storage the moment the worker wakes — a lesson learned the hard way: if you mutate the mirror *before* rehydrating it, a merge writes back a half-empty record and silently drops the persisted fields.
 - Feature detection, not browser sniffing, picks each mechanism:
 
 | Feature | Firefox (event page) | Chrome (service worker) |
