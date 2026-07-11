@@ -4,7 +4,7 @@ Extension ID: `{72d92df5-2aa0-4b06-b807-aa21767545cd}` (Firefox `gecko.id`; the 
 
 **Not officially supported beyond what's documented here. Use at your own risk.**
 
-***
+---
 
 ## Download API (v1)
 
@@ -21,14 +21,15 @@ await browser.runtime.sendMessage(ID, { type: "PING" });
 await browser.runtime.sendMessage(ID, {
   type: "DOWNLOAD",
   body: {
-    url: "https://example.com/pic.jpg",  // required
-    comment: "foo",                       // optional; matched by `comment:` rules
-    info: {                               // all optional
+    url: "https://example.com/pic.jpg", // required
+    comment: "foo", // optional; matched by `comment:` rules
+    info: {
+      // all optional
       pageUrl: "https://example.com/",
       srcUrl: "https://example.com/pic.jpg",
-      selectionText: "…"
-    }
-  }
+      selectionText: "…",
+    },
+  },
 });
 // -> { status: "OK", version, url }
 //  | { status: "ERROR", error, message, version }
@@ -38,7 +39,7 @@ await browser.runtime.sendMessage(ID, {
 - Only `http(s)`, `ftp`, `data`, and `blob` URLs are accepted.
 - The download runs through the same routing rules, `:variables:`, Referer feature, auto-retry, history, and notifications as a context-menu save. `status: "OK"` means accepted, not finished.
 
-***
+---
 
 ## Foxy Gestures
 
@@ -47,16 +48,20 @@ await browser.runtime.sendMessage(ID, {
 1. Foxy Gestures → options → `User Scripts` → new gesture.
 2. Use this script (the ID is Save in's Mozilla Addons ID):
 
-    ```js
-    const source = data.element.mediaInfo && data.element.mediaInfo.source;
+   ```js
+   const source = data.element.mediaInfo && data.element.mediaInfo.source;
 
-    if (source) {
-      browser.runtime.sendMessage("{72d92df5-2aa0-4b06-b807-aa21767545cd}", {
-        type: "DOWNLOAD",
-        body: { url: source, info: { pageUrl: `${window.location}`, srcUrl: source }, comment: "foo" }
-      });
-    }
-    ```
+   if (source) {
+     browser.runtime.sendMessage("{72d92df5-2aa0-4b06-b807-aa21767545cd}", {
+       type: "DOWNLOAD",
+       body: {
+         url: source,
+         info: { pageUrl: `${window.location}`, srcUrl: source },
+         comment: "foo",
+       },
+     });
+   }
+   ```
 
 3. Assign a gesture to the script.
 
@@ -67,7 +72,7 @@ comment: foo
 into: ./from-foxy/:filename:
 ```
 
-***
+---
 
 ## Config API
 
@@ -78,17 +83,57 @@ Read the schema, validate paths/rules, and apply config — the basis for script
 - `GET_KEYWORDS` → `{ variables, matchers }` — the `:variables:` (paths/filenames) and clause matchers (`fileext`, `into`, `capture`, … for Dynamic Downloads rules).
 - `APPLY_CONFIG` `{ config: { name: value } }` → `{ applied, rejected }`. Validated against the schema (unknown keys and type mismatches rejected). **Same-extension only** — not reachable via `onMessageExternal`.
 
-***
+---
 
 ## AI agents (WebMCP, experimental)
 
-In a [WebMCP](https://developer.chrome.com/docs/ai/webmcp)-capable Chrome, the options page registers five tools an in-browser agent can call: `save_in_get_schema`, `save_in_list_vocabulary`, `save_in_validate_config`, `save_in_apply_config`, `save_in_download`. They change any setting, build directory menus, and write routing rules.
+In a [WebMCP](https://developer.chrome.com/docs/ai/webmcp)-capable Chrome, the options page registers five tools an in-browser agent can call.
 
-Ask in plain language — e.g. *"sort my downloads into folders by website and date, number each file, and notify me only on failures."* The agent reads the schema and vocabulary, then validates and applies. You never type `:variable:` codes.
+| Tool                      | Purpose                                                    | Input                                  |
+| ------------------------- | ---------------------------------------------------------- | -------------------------------------- |
+| `save_in_get_schema`      | List every option with its type, default, and description  | `{}`                                   |
+| `save_in_list_vocabulary` | List `:variables:` and Dynamic Downloads matchers          | `{}`                                   |
+| `save_in_validate_config` | Dry-run paths/rules and optionally trace a sample download | `{ paths?, filenamePatterns?, info? }` |
+| `save_in_apply_config`    | Validate and store a partial configuration                 | `{ config: { optionName: value } }`    |
+| `save_in_download`        | Save a URL through the normal routing/rename pipeline      | `{ url, pageUrl?, comment? }`          |
 
-**Connect:** open the options page in a WebMCP-enabled Chrome (origin trial or `chrome://flags`), keep the tab open, point your agent at it. See More Options → AI agent tools. The API is subject to change.
+### Connect
 
-***
+1. In Chrome, enable `chrome://flags/#enable-webmcp-testing` and relaunch. Origin-trial builds can use their trial enrollment instead.
+2. Open Save In's options page and keep the tab open.
+3. Under More Options → AI agent tools, confirm `Active — 5 tools registered`.
+4. Point your in-browser agent at the tab.
+
+Ask in plain language — e.g. _"sort my downloads into folders by website and date, number each file, and notify me only on failures."_ The recommended flow is:
+
+1. `save_in_get_schema`
+2. `save_in_list_vocabulary`
+3. `save_in_validate_config`
+4. Fix any `pathErrors` or `ruleErrors`
+5. `save_in_apply_config`
+
+Example validation input for a positive `fileext` trace:
+
+```json
+{
+  "filenamePatterns": "fileext: jpg\ninto: gallery/:sourcedomain:/:filename:",
+  "info": {
+    "srcUrl": "https://example.test/photo.jpg",
+    "filename": "photo.jpg",
+    "pageUrl": "https://example.test/gallery"
+  }
+}
+```
+
+Use `srcUrl` for `fileext` matching. If the sample only has `url`, use the `urlfileext` matcher. A successful trace reports the selected rule and the expanded, sanitized final path.
+
+`save_in_apply_config` is partial: omitted options stay unchanged; omission does not delete a stored key. To restore an option, apply the default returned by `save_in_get_schema`. Unknown options, malformed tool arguments, and type mismatches are rejected.
+
+For manual debugging, `document.modelContext.executeTool(tool, args)` expects `args` as a JSON string. Chrome may also return structured results as JSON text, so debugging clients should decode either form. Normal agents handle this transport detail themselves.
+
+The tools are annotated so agents can distinguish read-only operations from config/download mutations and inputs that may contain untrusted page data. The API is still subject to change and the tools remain available only while the options tab is open.
+
+---
 
 ## Trust model
 
