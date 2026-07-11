@@ -32,8 +32,9 @@ response headers such as `Content-Type` and `Content-Disposition`.
 - The proxy does not receive the user's target-site cookies. It generally works
   for public resources protected only by a Referer check, not downloads that
   require the user's logged-in session.
-- A proxy failure is reported as a failed download. Save In does not silently
-  fetch the original URL without the requested Referer.
+- A proxy failure, invalid configured template, or missing value required by a
+  placeholder is reported as a failed download. Save In does not silently fetch
+  the original URL without the requested Referer.
 - Anyone who learns an unprotected endpoint could abuse it as an open proxy.
 - Save In sends only HTTP(S) target URLs through the proxy. URL credentials and
   fragments are removed from the Referer before it is disclosed.
