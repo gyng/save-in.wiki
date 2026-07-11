@@ -10,7 +10,7 @@ In **Advanced → Downloading**, enable the Referer option, configure its match
 patterns, and enter a proxy template such as:
 
 ```text
-https://downloads.example.net/fetch?token=YOUR_SECRET&url={url}&referer={referer}
+https://downloads.example.net/fetch?url={url}&referer={referer}
 ```
 
 `{url}` is required. `{referer}` is optional. Save In URL-encodes each value
@@ -18,7 +18,7 @@ before substitution and downloads the resulting HTTPS URL. Plain HTTP proxy
 endpoints are accepted only on loopback addresses for local development. For example:
 
 ```text
-https://downloads.example.net/fetch?token=YOUR_SECRET&url=https%3A%2F%2Fcdn.example%2Fimage.jpg&referer=https%3A%2F%2Fexample%2Fgallery
+https://downloads.example.net/fetch?url=https%3A%2F%2Fcdn.example%2Fimage.jpg&referer=https%3A%2F%2Fexample%2Fgallery
 ```
 
 The proxy must decode the parameters, fetch `url` with the `Referer` request
@@ -38,12 +38,17 @@ response headers such as `Content-Type` and `Content-Disposition`.
 - Anyone who learns an unprotected endpoint could abuse it as an open proxy.
 - Save In sends only HTTP(S) target URLs through the proxy. URL credentials and
   fragments are removed from the Referer before it is disclosed.
+- Chrome records the proxy request URL in its downloads history. Do not put
+  reusable administrative credentials or other long-lived secrets in the
+  template. Prefer access controlled by the proxy's own session cookie, a
+  private network, or a narrowly scoped and revocable credential.
 
 ## Security requirements
 
 Do not deploy a generic unauthenticated URL fetcher. At minimum:
 
-1. Require an unguessable token or proper authentication.
+1. Require authentication or private-network access. Prefer a proxy session
+   cookie over a reusable secret embedded in the template URL.
 2. Allowlist the exact target hostnames the proxy may contact.
 3. Accept only `https:` target and Referer URLs unless a local test explicitly
    requires HTTP.
