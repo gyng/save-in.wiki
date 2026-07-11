@@ -14,7 +14,8 @@ https://downloads.example.net/fetch?token=YOUR_SECRET&url={url}&referer={referer
 ```
 
 `{url}` is required. `{referer}` is optional. Save In URL-encodes each value
-before substitution and downloads the resulting HTTP(S) URL. For example:
+before substitution and downloads the resulting HTTPS URL. Plain HTTP proxy
+endpoints are accepted only on loopback addresses for local development. For example:
 
 ```text
 https://downloads.example.net/fetch?token=YOUR_SECRET&url=https%3A%2F%2Fcdn.example%2Fimage.jpg&referer=https%3A%2F%2Fexample%2Fgallery
@@ -34,6 +35,8 @@ response headers such as `Content-Type` and `Content-Disposition`.
 - A proxy failure is reported as a failed download. Save In does not silently
   fetch the original URL without the requested Referer.
 - Anyone who learns an unprotected endpoint could abuse it as an open proxy.
+- Save In sends only HTTP(S) target URLs through the proxy. URL credentials and
+  fragments are removed from the Referer before it is disclosed.
 
 ## Security requirements
 
@@ -79,4 +82,3 @@ The named functions are deliberately not supplied as permissive placeholders:
 authentication, DNS/IP checks, redirect validation, and streaming limits must
 be implemented for the chosen runtime. A production deployment should use its
 platform's maintained URL-fetching and SSRF-protection facilities.
-
