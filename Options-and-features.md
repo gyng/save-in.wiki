@@ -44,7 +44,7 @@ Full list of options:
 
 ### Dynamic Downloads (Advanced)
 [📓 Variable List](https://github.com/gyng/save-in/wiki/Clause-and-Variable-list) [📓 Clause List](https://github.com/gyng/save-in/wiki/Clause-and-Variable-list)
- #### **❓Guide: Rename and route downloads** ([Templates](https://github.com/gyng/save-in/wiki/Filename-rewrite))
+ #### **❓Guide: Rename and route downloads**
 ![image](https://github.com/user-attachments/assets/08ac1a88-2469-4d63-8e54-c7d959317e98)
 
 *   **Rename and Route Downloads**: Automate file routing or renaming.
