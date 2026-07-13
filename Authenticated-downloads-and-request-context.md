@@ -20,9 +20,9 @@ The fetch is still extension-originated rather than a replay of the page request
 
 ## Firefox Containers and private browsing
 
-Direct Firefox downloads automatically keep the originating tab's private-browsing context. To preserve a Firefox Container for direct HTTP(S) downloads, enable **Preserve Firefox Container authentication for direct downloads** in Options. Firefox then asks for its optional `cookies` permission. Save In uses that permission only to pass the tab's opaque `cookieStoreId` to `downloads.download()`; it does not call the cookies API to read cookie values. Disabling the option removes the optional permission.
+Direct Firefox downloads automatically keep the originating tab's private-download-manager context. Save In does not request the `cookies` permission and does not select a Firefox `cookieStoreId`.
 
-The Container option does not apply to Fetch-to-Blob downloads: extension Fetch cannot select the originating Firefox Container. A fetched Blob from a private tab remains associated with Firefox's private download manager, but the preceding extension Fetch cannot reconstruct the tab's private cookie store. Prefer a direct download when Container or private-session authentication matters.
+Extension Fetch cannot select the originating Firefox Container or private cookie store. A fetched Blob from a private tab remains associated with Firefox's private download manager, but the preceding extension Fetch cannot reconstruct the tab's private cookie jar. Authentication that exists only in a Container or private session may therefore be unavailable.
 
 ## What is not transferred
 
@@ -38,10 +38,10 @@ Signed or temporary URLs can still work when all required authorization is encod
 ## Troubleshooting authenticated resources
 
 1. Check History's **mechanism** field to see whether the save used the downloads API directly or fetch plus downloads API.
-2. Prefer a direct download when Firefox Container or private-session authentication matters.
+2. Prefer a direct download when Firefox private-session authentication matters.
 3. If the extension must fetch the bytes first, enable **Use website sign-in cookies for extension requests** and retry. SameSite, partitioning, and third-party-cookie rules can still prevent a cookie from being sent.
 4. On Firefox, enable the Referer option and restrict its match filter to servers that require the page URL.
-5. If a direct resource is available only inside a Firefox Container, grant **Preserve Firefox Container authentication for direct downloads** and retry from that Container tab.
+5. If a resource is authenticated only inside a Firefox Container, Save In cannot currently reproduce that Container context.
 
 Do not include cookies, private signed URLs, or authentication headers in public issue reports. See [[Troubleshooting and diagnostics]] and [[Page Sources]].
 
