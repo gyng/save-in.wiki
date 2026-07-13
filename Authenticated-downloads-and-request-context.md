@@ -14,7 +14,7 @@ On Firefox, Save In can explicitly attach the current HTTP(S) page URL as the `R
 
 Fallback fetching, `:sha256:`, or the **Download through the extension (Fetch API)** option may make Save In fetch the resource first and then give the resulting Blob URL to the downloads API.
 
-By default, new installations make these extension-context requests with `credentials: "omit"`. Enable **Use website sign-in cookies for extension requests** to use `credentials: "include"` for Fetch and metadata requests. This asks the browser to include applicable cookies and browser-managed credentials. Save In never reads, stores, or exposes the raw cookie values. Existing configured profiles retain their previous credential-including behavior until the option is changed.
+By default, new and upgraded installations make these extension-context requests with `credentials: "omit"`. Enable **Use website sign-in cookies for extension requests** to use `credentials: "include"` for Fetch and metadata requests. This asks the browser to include applicable cookies and browser-managed credentials. Save In never reads, stores, or exposes the raw cookie values.
 
 The fetch is still extension-originated rather than a replay of the page request. Cookie SameSite and partitioning rules, third-party-cookie settings, private-browsing separation, and the selected cookie store can change which credentials are available. The original page's Referer is not attached to this fetch. Once the bytes have been fetched, the Blob download itself does not contact the original server again.
 
