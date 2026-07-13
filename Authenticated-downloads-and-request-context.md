@@ -8,7 +8,7 @@ The normal path passes the resource URL to the browser's `downloads.download()` 
 
 This is a new GET request. It does not copy a page's POST body, JavaScript-generated `Authorization` header, service-worker state, local/session storage, or other transient request data.
 
-On Firefox, Save In can explicitly attach the current HTTP(S) page URL as the `Referer` when the Referer option is enabled and its filter matches. Chrome rejects this header for extension-owned downloads, so the option is unavailable there.
+On Firefox, Save In can explicitly attach the current HTTP(S) page URL as the `Referer` when the Referer option is enabled and its filter matches. The preset covers Pixiv and MangaDex image hosts; add other protected media hosts narrowly as needed. Chrome rejects this header for extension-owned downloads, so the option is unavailable there.
 
 ## Fetch then download
 

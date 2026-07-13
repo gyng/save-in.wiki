@@ -6,6 +6,8 @@ The options page contains a live, searchable reference generated from the instal
 
 Separate rules with a blank line. Every rule needs at least one matcher and one `into:` line. Matcher values are JavaScript regular expressions; append flags to the clause name, for example `pageurl/i:`.
 
+Rules are evaluated from top to bottom. Every matcher in a rule must match, and the first complete match wins. Save In applies that rule's `into:` destination and does not evaluate later rules against the original download or the first rule's output. Put more specific rules above broader fallback rules. The route debugger on the options page shows the selected rule and each clause's result before you apply changes.
+
 ### Output and capture
 
 | Clause | Example | Meaning |
