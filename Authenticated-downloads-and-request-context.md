@@ -14,7 +14,7 @@ On Firefox, Save In can explicitly attach the current HTTP(S) page URL as the `R
 
 Fallback fetching, `:sha256:`, or the **Download through the extension (Fetch API)** option may make Save In fetch the resource first and then give the resulting Blob URL to the downloads API.
 
-By default, new and upgraded installations make these extension-context requests with `credentials: "omit"`. Enable **Use website sign-in cookies for extension requests** to use `credentials: "include"` for Fetch and metadata requests. This asks the browser to include applicable cookies and browser-managed credentials. Save In never reads, stores, or exposes the raw cookie values.
+By default, new and upgraded installations make these extension-context requests with `credentials: "include"`. **Use website sign-in cookies for extension requests** controls Fetch and metadata requests; turn it off to use `credentials: "omit"` and make those extension requests anonymous. When enabled, the browser includes applicable cookies and browser-managed credentials. Save In never reads, stores, or exposes the raw cookie values.
 
 The fetch is still extension-originated rather than a replay of the page request. Cookie SameSite and partitioning rules, third-party-cookie settings, private-browsing separation, and the selected cookie store can change which credentials are available. The original page's Referer is not attached to this fetch. Once the bytes have been fetched, the Blob download itself does not contact the original server again.
 
@@ -39,7 +39,7 @@ Signed or temporary URLs can still work when all required authorization is encod
 
 1. Check History's **mechanism** field to see whether the save used the downloads API directly or fetch plus downloads API.
 2. Prefer a direct download when Firefox private-session authentication matters.
-3. If the extension must fetch the bytes first, enable **Use website sign-in cookies for extension requests** and retry. SameSite, partitioning, and third-party-cookie rules can still prevent a cookie from being sent.
+3. If the extension must fetch the bytes first, confirm **Use website sign-in cookies for extension requests** is enabled and retry. SameSite, partitioning, and third-party-cookie rules can still prevent a cookie from being sent.
 4. On Firefox, enable the Referer option and restrict its match filter to servers that require the page URL.
 5. If a resource is authenticated only inside a Firefox Container, Save In cannot currently reproduce that Container context.
 
