@@ -2,12 +2,12 @@ How other extensions, scripts, and AI agents drive Save in. It listens on `brows
 
 Extension IDs are platform-specific:
 
-- Firefox: `{72d92df5-2aa0-4b06-b807-aa21767545cd}`
 - Chrome Web Store: `jpblofcpgfjikaapfedldfeilmpgkedf`
+- Firefox: `{72d92df5-2aa0-4b06-b807-aa21767545cd}`
 
 The options page shows the ID of the installed build. Other extensions must send to the ID for the browser they are running in.
 
-**Not officially supported beyond what's documented here. Use at your own risk.**
+User-configurable recipes are collected on this page. If you maintain another extension, use the separate [extension integration guide](Extension-integration-guide).
 
 ---
 
@@ -16,7 +16,9 @@ The options page shows the ID of the installed build. Other extensions must send
 Push a URL into the routing/rename pipeline. `PING` first to negotiate the version.
 
 ```js
-const ID = "{72d92df5-2aa0-4b06-b807-aa21767545cd}"; // Firefox; use the Chrome ID on Chrome
+// Choose the ID for the browser running the calling extension.
+const ID = "jpblofcpgfjikaapfedldfeilmpgkedf"; // Chrome
+// const ID = "{72d92df5-2aa0-4b06-b807-aa21767545cd}"; // Firefox
 
 // Discover the version and capabilities
 await browser.runtime.sendMessage(ID, { type: "PING" });
@@ -26,7 +28,7 @@ await browser.runtime.sendMessage(ID, { type: "PING" });
 await browser.runtime.sendMessage(ID, {
   type: "DOWNLOAD",
   body: {
-    url: "https://example.com/pic.jpg", // required
+    url: "https://example.com/pic.jpg",
     comment: "foo", // optional; matched by `comment:` rules
     info: {
       // all optional
@@ -44,9 +46,26 @@ await browser.runtime.sendMessage(ID, {
 - Only `http(s)`, `ftp`, `data`, and `blob` URLs are accepted.
 - The download runs through the same routing rules, `:variables:`, Referer feature, auto-retry, history, and notifications as a context-menu save. `status: "OK"` means accepted, not finished.
 
+Callers that cannot construct a dynamic URL can explicitly target the active tab. Check that `PING` advertises `active_tab`, then send:
+
+```js
+await browser.runtime.sendMessage(ID, {
+  type: "DOWNLOAD",
+  body: {
+    version: 1,
+    target: "activeTab",
+    comment: "my-extension",
+  },
+});
+```
+
+Save In prefers the originating tab when the message came from a tab. Messages sent by another extension's background context use the active tab in the last-focused browser window. An explicit `url` takes precedence when both `url` and `target` are present.
+
 ---
 
 ## Foxy Gestures
+
+**Firefox only.**
 
 ![](https://user-images.githubusercontent.com/370496/58122209-ac787180-7c3b-11e9-8d52-2c6f0ca231a3.gif)
 
@@ -76,6 +95,54 @@ await browser.runtime.sendMessage(ID, {
 comment: foo
 into: ./from-foxy/:filename:
 ```
+
+---
+
+## Gesturefy
+
+**Firefox only.** Gesturefy has a built-in cross-add-on command, so no user script is required.
+
+1. Open Gesturefy's settings and create or edit a gesture.
+2. Select **Send message to other add-on** as its command.
+3. Set **Add-on ID** to `{72d92df5-2aa0-4b06-b807-aa21767545cd}`.
+4. Set **Message** to:
+
+   ```json
+   { "type": "DOWNLOAD", "body": { "version": 1, "target": "activeTab", "comment": "gesturefy" } }
+   ```
+
+5. Turn **Parse message** on, save the gesture, and try it on an ordinary web page.
+
+Route these saves independently with:
+
+```
+comment: gesturefy
+into: ./from-gesturefy/:filename:
+```
+
+The command cannot run on Firefox-restricted pages such as `about:` pages or Mozilla's add-on site.
+
+---
+
+## Tridactyl
+
+**Firefox only.** Tridactyl can bind an Ex command that messages Save In from its background context. Run these two commands in Tridactyl's command line:
+
+```
+:command savein jsb browser.runtime.sendMessage("{72d92df5-2aa0-4b06-b807-aa21767545cd}", {type: "DOWNLOAD", body: {version: 1, target: "activeTab", comment: "tridactyl"}})
+:bind ,s savein
+```
+
+Press `,s` to route and save the active page. Choose another key sequence if that binding is already in use. For persistent dotfile configuration, put the same commands without their leading `:` characters in `tridactylrc`.
+
+Route these saves independently with:
+
+```
+comment: tridactyl
+into: ./from-tridactyl/:filename:
+```
+
+Like other WebExtensions, Tridactyl cannot invoke this binding from browser-restricted pages.
 
 ---
 
