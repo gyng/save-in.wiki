@@ -10,13 +10,13 @@ Cycle the alignment control to place the panel on the right, bottom, left, or to
 
 ## Choose a panel theme
 
-Open **Advanced → Page sources → Panel theme** to choose how the in-page panel is colored:
+Open **Advanced → Appearance → Theme** to choose how Save In is colored:
 
 - **System** follows the operating-system light or dark preference.
 - **Dark** always uses the panel's dark palette.
 - **Light** always uses the panel's light palette.
 
-The override applies only to Page Sources and does not change the current website or the Save In options page. An open panel updates immediately when the setting changes.
+The override applies to the Save In options and reference pages as well as Page Sources. It does not change the current website. An open panel and the options page update immediately when the setting changes.
 
 ## What it finds
 
