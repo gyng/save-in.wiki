@@ -8,6 +8,16 @@ Use the toolbar action, the Page Sources context-menu toggle, or the configurabl
 
 Cycle the alignment control to place the panel on the right, bottom, left, or top. Resize it by dragging its edge. Opening and closing use a short transition, and the panel uses an isolated high stacking layer to avoid most page content.
 
+## Choose a panel theme
+
+Open **Advanced → Page sources → Panel theme** to choose how the in-page panel is colored:
+
+- **System** follows the operating-system light or dark preference.
+- **Dark** always uses the panel's dark palette.
+- **Light** always uses the panel's light palette.
+
+The override applies only to Page Sources and does not change the current website or the Save In options page. An open panel updates immediately when the setting changes.
+
 ## What it finds
 
 Depending on options, the panel includes:
