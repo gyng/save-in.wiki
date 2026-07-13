@@ -20,10 +20,11 @@ Separate rules with a blank line. Every rule needs at least one matcher and one 
 | `context:` | How saving started, such as media, link, selection, page, click, tab, or browser download |
 | `menuindex:` | Selected Save In menu position |
 | `comment:` | Comment attached to the selected menu item or external request |
-| `pageurl:` / `pagedomain:` | Page URL or hostname |
+| `pageurl:` / `pagedomain:` / `pagerootdomain:` | Page URL, hostname, or root domain |
 | `pagetitle:` | Current tab title when available |
 | `frameurl:` | Frame URL |
-| `sourceurl:` / `sourcedomain:` | Source URL or hostname |
+| `sourceurl:` / `sourcedomain:` / `sourcerootdomain:` | Source URL, hostname, or root domain |
+| `referrerurl:` / `referrerdomain:` | Referrer URL or hostname; falls back to the page URL when no separate referrer is available |
 | `linktext:` / `selectiontext:` | Visible link text or selected page text when supplied |
 | `filename:` | Resolved filename, including Content-Disposition |
 | `actualfileext:` | Extension of the resolved filename |
@@ -31,6 +32,7 @@ Separate rules with a blank line. Every rule needs at least one matcher and one 
 | `fileext:` | Historical source-URL extension matcher |
 | `urlfileext:` | Extension derived from the best available source/final URL |
 | `mediatype:` | `image`, `video`, or `audio` when known |
+| `mime:` / `contenttype:` | Normalized Content-Type, such as `application/pdf`; parameters are removed and matching may require a HEAD request |
 
 Example:
 
@@ -63,7 +65,7 @@ Variables may be used in menu directories and output paths. Some values are unav
 | --- | --- |
 | `:pageurl:` | Page URL |
 | `:pagedomain:` | Page hostname |
-| `:pagerootdomain:` | Last-two-label approximation of the page root domain |
+| `:pagerootdomain:` | Page root domain; common multi-label suffixes such as `co.uk` are preserved |
 | `:pagetitle:` | Page title |
 | `:pagetitleslug:` | Lowercase title separated with hyphens |
 | `:pagetitlesnake:` | Lowercase title separated with underscores |
@@ -76,7 +78,7 @@ Variables may be used in menu directories and output paths. Some values are unav
 | --- | --- |
 | `:sourceurl:` | Source URL |
 | `:sourcedomain:` | Source hostname |
-| `:sourcerootdomain:` | Last-two-label approximation of the source root domain |
+| `:sourcerootdomain:` | Source root domain; common multi-label suffixes such as `co.uk` are preserved |
 | `:sourcepath:` | Source URL path with the leading slash removed |
 | `:tld:` | Last source-hostname label |
 | `:naivefilename:` | Filename inferred from the URL |
@@ -95,6 +97,8 @@ Variables may be used in menu directories and output paths. Some values are unav
 | `:$1:` `:$2:` … | Regex capture values selected by `capture:` |
 
 Network-derived variables may add latency and can be blank when a server rejects HEAD/fetch requests.
+
+`mime:` and `contenttype:` are matcher clauses, while `:mime:` and `:contenttype:` are output variables. Likewise, `pagerootdomain:` and `sourcerootdomain:` match a root domain, while their colon-wrapped forms insert one into a destination.
 
 ## Menu instructions
 

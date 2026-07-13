@@ -33,3 +33,5 @@ This can fail or change behavior for:
 Use tracking-only mode unless replacement is worth those tradeoffs.
 
 Browser-owned downloads expose fewer variables than a page/context-menu save. Page title, link text, selection, menu metadata, and key modifiers are generally unavailable.
+
+When the browser reports them, routing rules can use `mime:` / `contenttype:` and `referrerurl:` / `referrerdomain:` for ordinary downloads. Referrer metadata may be blank for privacy, policy, or request-context reasons. Page and source root-domain matchers remain available whenever their corresponding URLs are available.
