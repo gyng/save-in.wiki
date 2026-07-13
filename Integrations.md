@@ -1,6 +1,11 @@
 How other extensions, scripts, and AI agents drive Save in. It listens on `browser.runtime.onMessageExternal` (any extension) and `onMessage` (same extension), and — experimentally — registers [WebMCP](https://developer.chrome.com/docs/ai/webmcp) tools.
 
-Extension ID: `{72d92df5-2aa0-4b06-b807-aa21767545cd}` (Firefox `gecko.id`; the Web Store ID on Chrome).
+Extension IDs are platform-specific:
+
+- Firefox: `{72d92df5-2aa0-4b06-b807-aa21767545cd}`
+- Chrome Web Store: `jpblofcpgfjikaapfedldfeilmpgkedf`
+
+The options page shows the ID of the installed build. Other extensions must send to the ID for the browser they are running in.
 
 **Not officially supported beyond what's documented here. Use at your own risk.**
 
@@ -11,7 +16,7 @@ Extension ID: `{72d92df5-2aa0-4b06-b807-aa21767545cd}` (Firefox `gecko.id`; the 
 Push a URL into the routing/rename pipeline. `PING` first to negotiate the version.
 
 ```js
-const ID = "{72d92df5-2aa0-4b06-b807-aa21767545cd}";
+const ID = "{72d92df5-2aa0-4b06-b807-aa21767545cd}"; // Firefox; use the Chrome ID on Chrome
 
 // Discover the version and capabilities
 await browser.runtime.sendMessage(ID, { type: "PING" });
@@ -101,7 +106,7 @@ In a [WebMCP](https://developer.chrome.com/docs/ai/webmcp)-capable Chrome, the o
 
 1. In Chrome, enable `chrome://flags/#enable-webmcp-testing` and relaunch. Origin-trial builds can use their trial enrollment instead.
 2. Open Save In's options page and keep the tab open.
-3. Under More Options → AI agent tools, confirm `Active — 5 tools registered`.
+3. Under Advanced → External integrations → WebMCP, confirm `Active — 5 tools registered`.
 4. Point your in-browser agent at the tab.
 
 Ask in plain language — e.g. _"sort my downloads into folders by website and date, number each file, and notify me only on failures."_ The recommended flow is:

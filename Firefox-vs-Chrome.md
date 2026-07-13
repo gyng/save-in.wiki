@@ -1,37 +1,28 @@
-Save in ships from **one Manifest V3 codebase** to both browsers. Most behaviour is identical; the differences below come from platform APIs, not separate builds. Chromium forks (Edge, Brave, Opera, Vivaldi) behave like Chrome.
+# Firefox and Chrome differences
 
-For the manifest and background-model details, see **[[Manifest V3]]**.
+Save In ships one Manifest V3 codebase to Firefox 121+ and Chrome/Chromium 123+. Most behavior is shared. Differences below come from browser capabilities and are feature-detected where possible.
 
 ## Feature differences
 
 | Feature | Firefox | Chrome / Chromium |
 | --- | --- | --- |
-| Save whole tab strip (tab-strip context menu) | ✅ Yes | ❌ Not available (no `contexts: ["tab"]`) |
-| Duplicate handling (Uniquify / Overwrite / Prompt) | ❌ Uses the browser's own conflict handling | ✅ Selectable per the **Conflict action** option |
-| Last-used-path menu icon | ✅ Shown | ❌ Omitted (Chrome rejects menu `icons`) |
-| Prompt on ambiguous filename | Browser-native | Extension routes via `onDeterminingFilename` |
-| Referer for whitelisted sites | Blocking `webRequest` | `declarativeNetRequest` session rule |
-| Large fetched downloads | `URL.createObjectURL` in the event page | Blob URL from an offscreen document, else a `data:` URL |
+| Background | Non-persistent event page | Non-persistent service worker |
+| Tab-strip context menu | Supported | Supported in Chrome 150+; omitted on Chrome 123–149 |
+| Referer option | Supported through `downloads.download({ headers })` | Unsupported |
+| Blob download URL | Native `URL.createObjectURL` | Data-URL fallback when an object URL is unavailable |
+| Last-used menu icon | Shown when supported | Omitted when `contextMenus.create({ icons })` is rejected |
+| Ordinary browser-download routing | Experimental cancel-and-replace for matching HTTP(S) downloads | Native synchronous `downloads.onDeterminingFilename` |
 
-Everything else — paths, submenus, routing rules, renaming, variables, History, the external/config API — works the same on both.
+Save In does **not** request `webRequest`, `webRequestBlocking`, or declarativeNetRequest permissions. Firefox's Referer support comes from the native downloads API. Chrome rejects that unsafe header for extension-owned downloads.
 
-## Why the internals differ
+## Background lifecycle
 
-Same option, different engine underneath. Save in **feature-detects** the mechanism at runtime rather than sniffing the user agent, so the same code runs on both.
+Both browser backgrounds sleep when idle. Persistent download state is stored rather than trusted to module globals. Event listeners are registered synchronously at startup so the event that wakes the background is not missed.
 
-| Concern | Firefox (event page) | Chrome (service worker) |
-| --- | --- | --- |
-| Background model | Event page (`background.scripts`) — has a DOM | Service worker (`background.service_worker`) — no DOM, no `window` |
-| Referer header | Blocking `webRequest` (still allowed in Firefox MV3) | `declarativeNetRequestWithHostAccess` session rule (blocking `webRequest` is gone) |
-| Blob → download URL | `URL.createObjectURL` directly | `createObjectURL` inside an [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen); `data:` URL fallback |
-| `browser.*` promises | Promise-only (no callbacks) | Callback + promise; content scripts use callback `chrome.*` |
-| Filename decision | `downloads.download` filename | `downloads.onDeterminingFilename` (`suggest()`) |
+Firefox provides a real `window`; Chrome's service worker does not. Shared code therefore feature-detects APIs such as `URL.createObjectURL` and `storage.session`.
 
-Both backgrounds are **non-persistent** — they sleep when idle and lose in-memory state on wake, so download-tracking state is persisted to session storage on both. See **[[Manifest V3]]** for the service-worker rules.
+## Content scripts
 
-## Versions
+Content scripts use callback-style `chrome.*`, which works in both browsers. A script from an older extension instance can outlive an update, so failed messages are caught and retried where appropriate.
 
-- **Firefox 121+**
-- **Chrome / Edge 121+** (and other Chromium browsers on an equivalent engine version)
-
-If downloads stop working after a browser update, check the version first.
+See [[Manifest V3]], [[Browser downloads]], and [[Troubleshooting and diagnostics]].

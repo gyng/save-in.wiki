@@ -1,111 +1,51 @@
-Full list of options:
+# Options and features
 
-### Downloads
+The options page is searchable: use the search box in the top bar to jump to a setting. Settings are stored locally and synchronized through the extension's settings pipeline where supported.
 
-   📓 [Variables list](https://github.com/gyng/save-in/wiki/Clause-and-Variable-list)
+## Downloads menu
 
- #### **❓Guide: Create menu items**
+Define directories relative to the browser's default download directory. Use the visual editor for structured editing or switch to text mode for direct syntax.
 
-   ![image](https://github.com/user-attachments/assets/beec6e4c-8f07-4ad2-80f7-15f4ddfc2a27)
+- Drag rows vertically to reorder.
+- Drop on the middle zone of a row to nest beneath it.
+- Add `---` for a separator and `>name` for a submenu.
+- Add `// comment` for rule metadata or `// (alias: Label)` for display text.
+- Use the live variable list to insert path variables.
 
-*   **Comments and Aliases**: Allows for adding comments and aliases to menu items.
-*   **Submenus**: Settings for creating submenus.
-*   **Saving outside the default download directory**: Options to save files outside the default download location.
+WebExtensions cannot normally save outside the default download directory. A symlink inside that directory can point elsewhere, provided the target already exists.
 
- #### **❓Guide: Saving outside the default download directory**
-> The WebExtensions API does not allow files to be saved outside of the default download directory. A [symlink](https://en.wikipedia.org/wiki/Symbolic_link) inside the default download directory can be used to get around this limitation.
->
-> Invalid paths ( `..` and `/`) are ignored. Files and directories with leading dots ( `foo/.hidden`) are considered invalid by Firefox and Chrome.
->    
-> [Windows](https://technet.microsoft.com/en-us/library/cc753194(v=ws.11).aspx): `mklink /D C:\\path\\to\\symlink D:\\path\\to\\actual`
->
-> [macOS/Unix](http://manpages.ubuntu.com/manpages/xenial/man1/ln.1.html): `ln -s /path/to/actual /path/to/symlink`
->
-> Make sure the target directories actually exist, or the extension will silently fail to download.
+## Save behavior
 
-*   **Show Last Used Menu Item**: Option to show the last used menu item.
+Save media, links, selections, pages, and supported tab-strip targets. Configure link preference, save-dialog conditions, duplicate handling, shortcut-file formats, notifications, context-menu access keys, and the click-to-save gesture.
 
-### Behavior
+Tab-strip context menus work in Firefox and Chrome 150+. Older supported Chrome versions omit them.
 
-*   **Enable Saving of Links**: Prefer sources if available.
-    -    **Always Prefer Links Over Sources**: Option to always prefer links over sources.
-    -   **Prefer Links for Pages Matching URL Filters**: Regular expression for matching page URLs.
-*   **Enable Saving of Selected Text**: Save selected text with a ".selection.txt" extension.
-*   **Enable Saving of the Current Page**: Saves the current page without external resources.
-*   **Enable Saving from Tabstrip** (Firefox only): Option to save from the tab strip.
-       **Close Tabs Marked for Saving**: Automatically close tabs marked for saving.
-*   **Saves Tab, Tab Group, or Tabs to the Right**: Save tabs, groups, or right-clicked tabs.
-*   **Open Save File Dialog**: Options to open a file dialog during saving under different conditions:
-    *   When saving.
-    *   When filename has no extension.
-    *   When SHIFT is held down while clicking a menu item.
-    *   If download fails.
-*   **Uniquify Overwrite Prompt**: Prompt when encountering a duplicate filename (Chrome).
+## Routing and renaming
 
-### Dynamic Downloads (Advanced)
-[📓 Variable List](https://github.com/gyng/save-in/wiki/Clause-and-Variable-list) [📓 Clause List](https://github.com/gyng/save-in/wiki/Clause-and-Variable-list)
- #### **❓Guide: Rename and route downloads**
-![image](https://github.com/user-attachments/assets/08ac1a88-2469-4d63-8e54-c7d959317e98)
+Dynamic rules can rename files or route them based on page, source, filename, media, menu, and initiation context. Use the rule builder and template library for common cases, or edit text directly. The last-download panel shows current test data and live variables.
 
-*   **Rename and Route Downloads**: Automate file routing or renaming.
-*   **Test Current Rules**: Test the current rules applied to the last downloaded file.
-*   **Open Save File Dialog if No Rules Match**: Show a file dialog if no routing/renaming rules are matched.
-*   **Exclusively Use Routing and Renaming Rules**: Disables submenu for two-click downloads, saves relative to default directory.
+See [[Clause and Variable list]].
 
-### Notifications
+## Browser downloads
 
-*   **Show notification on successful download**
-*   **Show notification on failed download**
-*   **Show notification on rule match**: Notification when a rule matches.
-*   **Show notification When a link was downloaded instead of the source**
-*   **Close notifications early after ms**: Option to close notifications early (set time in milliseconds).
+Ordinary browser-owned downloads can be recorded in Save In History. Chrome can also route matching downloads natively; Firefox offers an explicitly experimental cancel-and-replace path with important limitations.
 
-### History
+See [[Browser downloads]].
 
-*   A log of saved downloads: time, status (with an open-folder button), type, whether a rule renamed/routed it, file, folder, and source. Sortable, filterable, paginated, and stored locally on this device.
-*   Raw JSON stays available at the bottom for import/inspection.
+## Page Sources
 
-### Save As Shortcuts
+The Page Sources panel discovers page media, images, documents, and links. It supports filtering, type facets, sorting, previews, URL copying, direct saving, and Save In context-menu actions.
 
-*   **Save Shortcuts as**: Save as different shortcut types:
-    *   HTML Redirect
-    *   Mac `.url`
-    *   Windows `.url`
-    *   Freedesktop `.desktop`
-*   **Save Media/Links/Pages/Tabs as shortcuts**: Save media, links, pages, or tabs as shortcuts instead of regular files.
-*   **Save Tabs as Shortcuts** (right-click tab, Firefox only).
+See [[Page Sources]].
 
-### Keyboard Shortcuts
+## History
 
-*   **Context Menu**: Set access keys for context menu items.
-*   **Save In Context Menu Item**: Configure the "Save In" context menu item.
-*   **Last Used Context Submenu Item**: Set last used submenu item as a shortcut.
-*   **Add Number Key Shortcuts**: Add number key shortcuts to context submenu items.
-*   **Click To Save**: Enable saving with mouse clicks by holding down the Alt key.
-    - _Hold down Alt (default) and click images or media to save them in the last used directory or default download directory. Injects a script into pages to listen for click events. Not all variables are available when using this._
-    *   [ ] Keycode + left, middle, or right click options for saving.
-    - _Modifier keycode for click-to-save. Requires page refresh to take effect [keycode.info](http://keycode.info/)._
+History records saves locally with status, path, source, initiation context, mechanism, menu/rule metadata, and useful variables. Filter, sort, select a date range, choose columns, paginate, open completed files, or export comprehensive JSON/CSV/TSV data.
 
-### More Options
+See [[History]].
 
-*   **Truncate Path Components**: Limit the number of characters in path components.
-    - _0 = no truncation_
-*   **Replace Invalid Characters**: Set a replacement character for invalid characters in filenames.
-    - _Leave blank to delete. Invalid replacement characters are ignored._
-*   **Retry failed downloads in the background** (on by default): When a download fails with a network or server error, retry it once by fetching in the background before reporting failure. Referer rules are applied to the retry.
-*   **Enable fetching via Fetch API**: Download using the HTML Fetch API instead of the browser's Downloads API. Works on both Firefox and Chrome; some sites (eg. Instagram) are incompatible with the Downloads API. On Chrome, large downloads are buffered in memory first.
-    - _Do not enable this if you have no problems downloading._
-*   **Enable fetching via content script** (Firefox only, **deprecated**): Under Manifest V3 content scripts can no longer make cross-origin requests, so this rarely works. Use **Enable fetching via Fetch API** instead.
-*   **Set the "Referer" header to page URL if it is missing**: Modify the "Referer" header for certain downloads.
-*   **Set Referer Headers for the Following Sites**: Whitelist match patterns for sites that should modify headers. Whitelist of match patterns to match against. One per line. Headers will only be modified for downloads (source URLs) that match this whitelist. [MDN: Match patterns](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)
-    - _Do not enable this if you have no problems downloading, and try using the content script option before this. Some sites (eg. pixiv.net) check HTTP Referer headers on the server. Enabling this will set the HTTP Referer header to the page URL if it does not already exist._
-        
+## Advanced and integrations
 
-*   **Counter**: The current value of the `:counter:` variable, with a reset button.
-*   **External API**: The extension ID, live API version/capabilities, and a copy-paste snippet — see [[Integrations]].
-*   **AI agent tools** (experimental): In a [WebMCP](https://developer.chrome.com/docs/ai/webmcp)-capable browser, tools an AI agent can call to configure Save in — see [[Integrations]].
+Advanced settings include filename sanitization, fallback fetching, Firefox Referer rules, the persistent counter, backup/reset, and diagnostics. External extensions can use the Download API; the options page can expose experimental WebMCP tools to compatible in-browser agents.
 
-### Settings
-
-*   **Import & Export settings**: Import or export current settings for backup or sharing.
-*   **Enable debug logging**: Enable detailed logging for debugging purposes.
+See [[Integrations]], [[Firefox vs Chrome]], and [[Troubleshooting and diagnostics]].

@@ -1,99 +1,106 @@
+# Clause and variable reference
+
+The options page contains a live, searchable reference generated from the installed extension. This page explains the same vocabulary for use outside the extension.
+
 ## Clauses
 
-Clauses are only used in rule definitions for routing and renaming to determine if a download should be renamed or routed.
+Separate rules with a blank line. Every rule needs at least one matcher and one `into:` line. Matcher values are JavaScript regular expressions; append flags to the clause name, for example `pageurl/i:`.
 
-### Output and Capture
+### Output and capture
 
-|     |     |     |
+| Clause | Example | Meaning |
 | --- | --- | --- |
-| `into:` | `:fileext:/foo` | [**Required**] Routes downloads to, or rewrites download filenames into the given pattern. End with a `/` to route into a folder **without** renaming — the file keeps its own name (e.g. `into: pdfs/`) |
-| `capture:` | `pageurl` `pageurl,sourceurl` | [**Optional**] Selects the matcher for regex capture group variables ( `:$1:`, `:$2:`…). Split multiple capture targets with a `,`. |
+| `into:` | `images/:pagedomain:/:filename:` | Required destination or rewritten filename. End with `/` to keep the resolved filename. |
+| `capture:` | `pageurl,sourceurl` | Optional ordered list of matcher clauses that supply `:$1:`, `:$2:` and later capture variables. |
 
 ### Matchers
 
-Matcher clauses use [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) strings.
+| Matcher | Matches |
+| --- | --- |
+| `context:` | How saving started, such as media, link, selection, page, click, tab, or browser download |
+| `menuindex:` | Selected Save In menu position |
+| `comment:` | Comment attached to the selected menu item or external request |
+| `pageurl:` / `pagedomain:` | Page URL or hostname |
+| `pagetitle:` | Current tab title when available |
+| `frameurl:` | Frame URL |
+| `sourceurl:` / `sourcedomain:` | Source URL or hostname |
+| `linktext:` / `selectiontext:` | Visible link text or selected page text when supplied |
+| `filename:` | Resolved filename, including Content-Disposition |
+| `actualfileext:` | Extension of the resolved filename |
+| `naivefilename:` | Early filename inferred from the source/page URL |
+| `fileext:` | Historical source-URL extension matcher |
+| `urlfileext:` | Extension derived from the best available source/final URL |
+| `mediatype:` | `image`, `video`, or `audio` when known |
 
-|     |     |     |
-| --- | --- | --- |
-| `context:` | `page` | Matches what is clicked { `media`, `link`, `selection`, `page`, `click`, `tab` (Firefox)} |
-| `menuindex:` | `1` | Matches the menu index of the clicked menu item (1, 2, 3…) |
-| `comment:` | `a menu item comment` | Matches the comment of the clicked menu item |
-| `fileext:` | `jpg` | Matches the file extension |
-| `filename:` | `actual_filename.jpg` | Matches the final filename |
-| `frameurl:` | `http://www.google.com` | Matches the URL of the current frame |
-| `linktext:` | `Click here to download` | [**Firefox**] Matches the link text or element `title` attribute |
-| `mediatype:` | `image` | Matches the media type: `audio`, `video`, or `image` |
-| `naivefilename:` | `cat.jpg` | Matches the naive filename |
-| `pagedomain:` | `xyz.com` | Matches the page hostname |
-| `pagetitle:` | `Welcome to my page!` | Matches the current page title |
-| `pageurl:` | `http://www.google.com` | Matches the current page URL |
-| `selectiontext:` | `"X-Cops" is the twelfth` | Matches the selection text |
-| `sourcedomain:` | `cdn.xyz.com` | Matches the source hostname for media |
-| `sourceurl:` | `http://cdn.xyz.com/pic.jpg` | Matches the source URL for media |
+Example:
 
-***
+```text
+fileext/i: jpg|jpeg|png
+into: images/:pagedomain:/:filename:
+```
 
 ## Variables
 
-Variables are used in directory and path patterns.
+Variables may be used in menu directories and output paths. Some values are unavailable for saves that did not originate from a page; unavailable values expand to an empty string.
 
-### Standard
+### Date and generated values
 
-Usable everywhere
-
-|     |     |     |
-| --- | --- | --- |
-| `:date:` | 2000-01-01 | Current date |
-| `:isodate:` | 20170123T123040Z | Current datetime as a UTC ISO8601 string |
-| `:unixdate:` | 946684800 | Current datetime as a Unix timestamp |
-| `:year:` | 2000 | Current year |
-| `:month:` | 01  | Current month |
-| `:day:` | 24  | Current day of month |
-| `:hour:` | 13  | Current hour (24-hour) |
-| `:minute:` | 46  | Current minute |
-| `:second:` | 05  | Current second |
-| `:weekday:` | friday | Day of week (English) |
-| `:monthname:` | july | Month name (English) |
-| `:ampm:` | pm | am or pm (local time) |
-| `:isoweek:` | 28 | ISO-8601 week number (`:week:` also works) |
-| `:pageurl:` | https://xyz.com/abc | URL of the page |
-| `:pagedomain:` | xyz.com | Hostname of the page |
-| `:pagerootdomain:` | xyz.com | Page hostname without subdomains |
-| `:pagetitle:` | My Webpage Title! | Title of the page |
-| `:pagetitleslug:` | my-webpage-title | Page title, lowercased and dashed |
-| `:pagetitlesnake:` | my_webpage_title | Page title, lowercased with underscores |
-| `:sourceurl:` | http://xyz.com/pic.jpg | URL of the source |
-| `:sourcedomain:` | cdn.xyz.com | Hostname of the source |
-| `:sourcerootdomain:` | xyz.com | Source hostname without subdomains |
-| `:sourcepath:` | img_gallery_pic.jpg | Path of the source URL (separators sanitized) |
-| `:tld:` | com | Last label of the source hostname |
-| `:linktext:` | Direct link to image | [Firefox] Text of the link, or `title` attribute of element |
-| `:selectiontext:` | A swan created using | The currently selected text on the page |
-| `:naivefilename:` | file.jpg | The naive filename (URL-based). Use the routing feature if this fails. |
-| `:naivefileext:` | jpg | The naive file extension (URL-based). Use the routing feature if this fails. |
-| `:uuid:` | f47ac10b-…-0e02b2c3d479 | A random v4 UUID, unique per use |
-
-### Routing and Filenames Only
-
-Only usable when routing and rewriting filenames
-
-|     |     |     |
-| --- | --- | --- |
-| `:filename:` | my\_image.jpg | Full actual filename (after Content-Disposition) |
-| `:fileext:` | jpg | File extension, if available |
-| `:counter:` | 1, 2, 3… | Advances once per saved download; persists across restarts. View/reset in More Options → Counter |
-| `:mime:`, `:contenttype:` | image/jpeg | The server's Content-Type (via a HEAD request) |
-| `:mimeext:` | jpg | File extension derived from the Content-Type (for extensionless URLs) |
-| `:sha256:` | ba7816bf… | SHA-256 of the file's content, lowercase hex, for content-addressed / deduplicated names. **Fetches the file to hash it, then saves from that same fetch** (not downloaded twice); adds a small delay, skipped for very large files, blank if it can't be fetched |
-| `:finalurl:`, `:redirecturl:` | https://cdn.…/file.jpg | The URL after following redirects (same HEAD as `:mime:`) |
-| `:$1:`, `:$2:`… |     | Capture group where `1` = the n th capture group |
-
-> Note: a literal `.` before a variable is trimmed from path segments, so put `:mimeext:` / `:fileext:` right after `:filename:` or use them as a directory (`by-type/:mimeext:/`).
-
-### Decorative
-
-Only usable in menu items
-
-|     |     |
+| Variable | Meaning |
 | --- | --- |
-| `---` | Creates a separator in the context menu |
+| `:date:` | Local date, `YYYY-MM-DD` |
+| `:isodate:` | Compact UTC date and time |
+| `:unixdate:` | Unix timestamp |
+| `:year:` `:month:` `:day:` | Local date components |
+| `:hour:` `:minute:` `:second:` | Local time components |
+| `:weekday:` `:monthname:` `:ampm:` | Stable English date names/marker |
+| `:isoweek:` / `:week:` | ISO-8601 week number |
+| `:counter:` | Persistent counter, advanced once per saved download |
+| `:uuid:` | Random UUID v4 |
+
+### Page context
+
+| Variable | Meaning |
+| --- | --- |
+| `:pageurl:` | Page URL |
+| `:pagedomain:` | Page hostname |
+| `:pagerootdomain:` | Last-two-label approximation of the page root domain |
+| `:pagetitle:` | Page title |
+| `:pagetitleslug:` | Lowercase title separated with hyphens |
+| `:pagetitlesnake:` | Lowercase title separated with underscores |
+| `:linktext:` | Link text or element title when available |
+| `:selectiontext:` | Selected text when available |
+
+### Source URL
+
+| Variable | Meaning |
+| --- | --- |
+| `:sourceurl:` | Source URL |
+| `:sourcedomain:` | Source hostname |
+| `:sourcerootdomain:` | Last-two-label approximation of the source root domain |
+| `:sourcepath:` | Source URL path with the leading slash removed |
+| `:tld:` | Last source-hostname label |
+| `:naivefilename:` | Filename inferred from the URL |
+| `:naivefileext:` / `:urlfileext:` | Extension inferred from the URL |
+
+### Resolved file and network values
+
+| Variable | Meaning |
+| --- | --- |
+| `:filename:` | Resolved filename |
+| `:fileext:` / `:actualfileext:` | Extension of the resolved filename |
+| `:mime:` / `:contenttype:` | Content-Type discovered by a shared HEAD request |
+| `:mimeext:` | Extension inferred from Content-Type |
+| `:finalurl:` / `:redirecturl:` | URL after redirects from that HEAD request |
+| `:sha256:` | Lowercase content hash; requires fetching the bytes and may be blank on failure or limits |
+| `:$1:` `:$2:` … | Regex capture values selected by `capture:` |
+
+Network-derived variables may add latency and can be blank when a server rejects HEAD/fetch requests.
+
+## Menu instructions
+
+| Line | Meaning |
+| --- | --- |
+| `---` | Separator |
+| `>submenu` | Submenu heading; add one `>` per nesting level |
+| `images // comment` | Comment used by `comment:` rules |
+| `images // (alias: Pictures)` | Display alias while retaining the real directory |
