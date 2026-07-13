@@ -29,6 +29,6 @@ Older entries remain readable even when they predate newer fields.
 
 ## Export and deletion
 
-Export JSON for the most comprehensive machine-readable record, or CSV/TSV for spreadsheets. Exports include all available entry fields rather than only visible columns.
+Export JSON for the most comprehensive machine-readable record, or CSV/TSV for spreadsheets. Exports include all available entry fields rather than only visible columns. CSV/TSV cells that begin with spreadsheet formula characters are prefixed as text so opening an export does not execute history data as a formula.
 
 Deleting History removes Save In's local records, not the downloaded files themselves. Review exports before sharing: URLs, paths, page titles, comments, and variables may contain private information.

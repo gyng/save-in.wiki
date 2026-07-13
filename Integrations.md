@@ -1,4 +1,4 @@
-How other extensions, scripts, and AI agents drive Save in. It listens on `browser.runtime.onMessageExternal` (any extension) and `onMessage` (same extension), and — experimentally — registers [WebMCP](https://developer.chrome.com/docs/ai/webmcp) tools.
+How other extensions, scripts, and AI agents drive Save in. It listens on `browser.runtime.onMessageExternal` for other extensions and `onMessage` for same-extension callers, and — experimentally — registers [WebMCP](https://developer.chrome.com/docs/ai/webmcp) tools. External discovery is public to installed extensions, but downloads are denied unless the user allows the caller's extension ID.
 
 Extension IDs are platform-specific:
 
@@ -14,6 +14,8 @@ User-configurable recipes are collected on this page. If you maintain another ex
 ## Download API (v1)
 
 Push a URL into the routing/rename pipeline. `PING` first to negotiate the version.
+
+Before sending `DOWNLOAD`, add the **calling extension's** exact runtime ID under **Save In → Advanced → External integrations → Allowed extension IDs**. This is not Save In's destination ID shown above. The allowlist is empty by default; an unlisted caller receives `UNAUTHORIZED` before Save In resolves the active tab or starts a download. An integration should display its own `browser.runtime.id` so the user can copy it. Firefox users can also find IDs in `about:debugging#/runtime/this-firefox`; Chrome users can enable Developer mode on `chrome://extensions`.
 
 ```js
 // Choose the ID for the browser running the calling extension.
@@ -38,11 +40,12 @@ await browser.runtime.sendMessage(ID, {
     },
   },
 });
-// -> { status: "OK", version, url }
-//  | { status: "ERROR", error, message, version }
+// -> { type: "DOWNLOAD", body: { status: "OK", version, url } }
+//  | { type: "DOWNLOAD", body: { status: "ERROR", error, message, version } }
 ```
 
-- `error` is `BAD_REQUEST`, `INVALID_URL`, or `UNKNOWN_TYPE`.
+- `error` is `UNAUTHORIZED`, `BAD_REQUEST`, or `INVALID_URL`; unknown message types return `UNKNOWN_TYPE`.
+- Treat `UNAUTHORIZED` as a request for user configuration, not as a transient failure to retry repeatedly.
 - Only `http(s)`, `ftp`, `data`, and `blob` URLs are accepted.
 - The download runs through the same routing rules, `:variables:`, Referer feature, auto-retry, history, and notifications as a context-menu save. `status: "OK"` means accepted, not finished.
 
@@ -69,8 +72,9 @@ Save In prefers the originating tab when the message came from a tab. Messages s
 
 ![](https://user-images.githubusercontent.com/370496/58122209-ac787180-7c3b-11e9-8d52-2c6f0ca231a3.gif)
 
-1. Foxy Gestures → options → `User Scripts` → new gesture.
-2. Use this script (the ID is Save in's Mozilla Addons ID):
+1. Find Foxy Gestures' own Extension ID in `about:debugging#/runtime/this-firefox` and add it to Save In's **Allowed extension IDs**.
+2. Foxy Gestures → options → `User Scripts` → new gesture.
+3. Use this script (the destination ID is Save in's Mozilla Addons ID):
 
    ```js
    const source = data.element.mediaInfo && data.element.mediaInfo.source;
@@ -87,7 +91,7 @@ Save In prefers the originating tab when the message came from a tab. Messages s
    }
    ```
 
-3. Assign a gesture to the script.
+4. Assign a gesture to the script.
 
 `comment` is targetable in routing rules:
 
@@ -102,16 +106,17 @@ into: ./from-foxy/:filename:
 
 **Firefox only.** Gesturefy has a built-in cross-add-on command, so no user script is required.
 
-1. Open Gesturefy's settings and create or edit a gesture.
-2. Select **Send message to other add-on** as its command.
-3. Set **Add-on ID** to `{72d92df5-2aa0-4b06-b807-aa21767545cd}`.
-4. Set **Message** to:
+1. Find Gesturefy's own Extension ID in `about:debugging#/runtime/this-firefox` and add it to Save In's **Allowed extension IDs**.
+2. Open Gesturefy's settings and create or edit a gesture.
+3. Select **Send message to other add-on** as its command.
+4. Set **Add-on ID** to `{72d92df5-2aa0-4b06-b807-aa21767545cd}`.
+5. Set **Message** to:
 
    ```json
    { "type": "DOWNLOAD", "body": { "version": 1, "target": "activeTab", "comment": "gesturefy" } }
    ```
 
-5. Turn **Parse message** on, save the gesture, and try it on an ordinary web page.
+6. Turn **Parse message** on, save the gesture, and try it on an ordinary web page.
 
 Route these saves independently with:
 
@@ -126,7 +131,7 @@ The command cannot run on Firefox-restricted pages such as `about:` pages or Moz
 
 ## Tridactyl
 
-**Firefox only.** Tridactyl can bind an Ex command that messages Save In from its background context. Run these two commands in Tridactyl's command line:
+**Firefox only.** Tridactyl can bind an Ex command that messages Save In from its background context. First find Tridactyl's own Extension ID in `about:debugging#/runtime/this-firefox` and add it to Save In's **Allowed extension IDs**. Then run these two commands in Tridactyl's command line:
 
 ```
 :command savein jsb browser.runtime.sendMessage("{72d92df5-2aa0-4b06-b807-aa21767545cd}", {type: "DOWNLOAD", body: {version: 1, target: "activeTab", comment: "tridactyl"}})
@@ -209,6 +214,7 @@ The tools are annotated so agents can distinguish read-only operations from conf
 
 ## Trust model
 
-- `onMessageExternal` accepts from **any** installed extension and triggers downloads. The URL scheme is validated but senders aren't allowlisted — treat "can install an extension" as the trust boundary.
+- The browser can deliver `onMessageExternal` discovery requests from installed extensions, but Save In checks the browser-authenticated `sender.id` against the user's exact allowlist before resolving an active tab or triggering a download.
+- The allowlist is empty by default. Only add extensions you trust to choose URLs and initiate downloads through Save In's configured routing and fetch behavior.
 - `APPLY_CONFIG` is deliberately internal-only.
 - No `externally_connectable` block, so **web pages** can't message Save in directly — only extensions can.

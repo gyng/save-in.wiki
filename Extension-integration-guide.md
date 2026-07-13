@@ -25,7 +25,13 @@ if (pong?.type !== "PONG" || !pong.body?.capabilities?.includes("download")) {
 }
 ```
 
-The current protocol version is 1. Additive behavior is advertised through capabilities. Do not assume a feature merely from the version number.
+The current protocol version is 1. Additive behavior is advertised through capabilities. Do not assume a feature merely from the version number. Current builds advertise `sender_allowlist`, meaning that discovery succeeds for installed extensions but `DOWNLOAD` remains default-deny until the user authorizes the caller.
+
+## User authorization
+
+An integration cannot authorize itself. Before its first `DOWNLOAD`, instruct the user to add the calling extension's exact ID under **Save In → Advanced → External integrations → Allowed extension IDs**. Display `browser.runtime.id` in your own integration UI or documentation so the user can copy it; do not confuse this caller ID with Save In's destination ID.
+
+The list is matched by exact, trimmed lines. If Save In returns `UNAUTHORIZED`, show a setup action with the caller ID and stop automatic retries. Authorization is checked before active-tab lookup and before the download pipeline runs.
 
 ## Hand off a direct URL
 
@@ -91,6 +97,6 @@ Large screenshots, complete-page archives, and other generated artifacts should 
 
 ## Trust and errors
 
-Save In accepts messages from any installed extension, validates the message shape and URL scheme, and does not allowlist senders. Web pages cannot call this API because Save In does not declare `externally_connectable` page origins.
+The browser can deliver external messages from installed extensions, but Save In accepts `DOWNLOAD` only when the browser-authenticated `sender.id` exactly matches the user's allowlist. The allowlist is empty by default. Message shape and URL scheme are still validated after authorization. Web pages cannot call this API because Save In does not declare `externally_connectable` page origins.
 
-Errors use `BAD_REQUEST`, `INVALID_URL`, or `UNKNOWN_TYPE`. Treat them as terminal for the submitted request and show enough context for the user to correct the integration.
+Download errors use `UNAUTHORIZED`, `BAD_REQUEST`, or `INVALID_URL`; unknown external message types return `UNKNOWN_TYPE`. Treat them as terminal for the submitted request and show enough context for the user to correct the integration. In particular, do not retry `UNAUTHORIZED` until the user changes Save In's allowlist.
