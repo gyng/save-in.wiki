@@ -11,6 +11,16 @@ User-configurable recipes are collected on this page. If you maintain another ex
 
 ---
 
+## Webhooks
+
+Save In can send a versioned JSON notification to a user-configured HTTPS
+endpoint after a direct, non-private Save In download starts. Webhooks are off
+by default and do not run for ordinary browser downloads or external Download
+API requests. See the dedicated [[Webhooks]] guide for setup, payload fields,
+delivery guarantees, privacy limits, and troubleshooting.
+
+---
+
 ## Download API (v1)
 
 Push a URL into the routing/rename pipeline. `PING` first to negotiate the version.
