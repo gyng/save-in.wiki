@@ -49,6 +49,8 @@ await browser.runtime.sendMessage(ID, {
 - Only `http(s)`, `ftp`, `data`, and `blob` URLs are accepted.
 - The download runs through the same routing rules, `:variables:`, Referer feature, auto-retry, history, and notifications as a context-menu save. `status: "OK"` means accepted, not finished.
 
+For a non-private rejected request, Save In shows an **External download blocked** notification. Clicking it opens Options, where **Advanced → External integrations** lists the caller ID, attempt count, request kind, and last-seen time. Select **Add** to append that exact caller ID to the allowlist and clear the rejection. The review list keeps at most 20 callers and never stores the rejected URL. Private-window rejections are neither recorded nor notified.
+
 Callers that cannot construct a dynamic URL can explicitly target the active tab. Check that `PING` advertises `active_tab`, then send:
 
 ```js
@@ -216,5 +218,6 @@ The tools are annotated so agents can distinguish read-only operations from conf
 
 - The browser can deliver `onMessageExternal` discovery requests from installed extensions, but Save In checks the browser-authenticated `sender.id` against the user's exact allowlist before resolving an active tab or triggering a download.
 - The allowlist is empty by default. Only add extensions you trust to choose URLs and initiate downloads through Save In's configured routing and fetch behavior.
+- Rejected non-private callers appear in a bounded local review list; Save In stores only caller ID, request kind, count, and time—not the rejected URL. Private-window rejections leave no review item or notification.
 - `APPLY_CONFIG` is deliberately internal-only.
 - No `externally_connectable` block, so **web pages** can't message Save in directly — only extensions can.
