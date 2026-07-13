@@ -15,7 +15,7 @@ User-configurable recipes are collected on this page. If you maintain another ex
 
 Push a URL into the routing/rename pipeline. `PING` first to negotiate the version.
 
-Before sending `DOWNLOAD`, add the **calling extension's** exact runtime ID under **Save In → Advanced → External integrations → Allowed extension IDs**. This is not Save In's destination ID shown above. The allowlist is empty by default; an unlisted caller receives `UNAUTHORIZED` before Save In resolves the active tab or starts a download. An integration should display its own `browser.runtime.id` so the user can copy it. Firefox users can also find IDs in `about:debugging#/runtime/this-firefox`; Chrome users can enable Developer mode on `chrome://extensions`.
+Before sending `DOWNLOAD`, paste the **calling extension's** exact runtime ID under **Save In → Advanced → External integrations → Approved extensions** and select **Allow**. This is not Save In's destination ID shown above. Approved IDs appear as removable rows; a bulk line editor remains available under **Advanced: edit IDs as text**. The allowlist is empty by default; an unlisted caller receives `UNAUTHORIZED` before Save In resolves the active tab or starts a download. An integration should display its own `browser.runtime.id` so the user can copy it. Firefox users can also find IDs in `about:debugging#/runtime/this-firefox`; Chrome users can enable Developer mode on `chrome://extensions`.
 
 ```js
 // Choose the ID for the browser running the calling extension.
@@ -49,7 +49,7 @@ await browser.runtime.sendMessage(ID, {
 - Only `http(s)`, `ftp`, `data`, and `blob` URLs are accepted.
 - The download runs through the same routing rules, `:variables:`, Referer feature, auto-retry, history, and notifications as a context-menu save. `status: "OK"` means accepted, not finished.
 
-For a non-private rejected request, Save In shows an **External download blocked** notification. Clicking it opens Options, where **Advanced → External integrations** lists the caller ID, attempt count, request kind, and last-seen time. Select **Add** to append that exact caller ID to the allowlist and clear the rejection. The review list keeps at most 20 callers and never stores the rejected URL. Private-window rejections are neither recorded nor notified.
+For a non-private rejected request, Save In shows an **External download blocked** notification. Clicking it opens Options, where **Advanced → External integrations → Pending approval** lists the caller ID, attempt count, request kind, and last-seen time. Select **Approve** to append that exact caller ID to the approved list and clear the rejection. The review list keeps at most 20 callers and never stores the rejected URL. Private-window rejections are neither recorded nor notified.
 
 Callers that cannot construct a dynamic URL can explicitly target the active tab. Check that `PING` advertises `active_tab`, then send:
 
@@ -74,7 +74,7 @@ Save In prefers the originating tab when the message came from a tab. Messages s
 
 ![](https://user-images.githubusercontent.com/370496/58122209-ac787180-7c3b-11e9-8d52-2c6f0ca231a3.gif)
 
-1. Find Foxy Gestures' own Extension ID in `about:debugging#/runtime/this-firefox` and add it to Save In's **Allowed extension IDs**.
+1. Find Foxy Gestures' own Extension ID in `about:debugging#/runtime/this-firefox`, paste it under Save In's **Approved extensions**, and select **Allow**.
 2. Foxy Gestures → options → `User Scripts` → new gesture.
 3. Use this script (the destination ID is Save in's Mozilla Addons ID):
 
@@ -108,7 +108,7 @@ into: ./from-foxy/:filename:
 
 **Firefox only.** Gesturefy has a built-in cross-add-on command, so no user script is required.
 
-1. Find Gesturefy's own Extension ID in `about:debugging#/runtime/this-firefox` and add it to Save In's **Allowed extension IDs**.
+1. Find Gesturefy's own Extension ID in `about:debugging#/runtime/this-firefox`, paste it under Save In's **Approved extensions**, and select **Allow**.
 2. Open Gesturefy's settings and create or edit a gesture.
 3. Select **Send message to other add-on** as its command.
 4. Set **Add-on ID** to `{72d92df5-2aa0-4b06-b807-aa21767545cd}`.
@@ -133,7 +133,7 @@ The command cannot run on Firefox-restricted pages such as `about:` pages or Moz
 
 ## Tridactyl
 
-**Firefox only.** Tridactyl can bind an Ex command that messages Save In from its background context. First find Tridactyl's own Extension ID in `about:debugging#/runtime/this-firefox` and add it to Save In's **Allowed extension IDs**. Then run these two commands in Tridactyl's command line:
+**Firefox only.** Tridactyl can bind an Ex command that messages Save In from its background context. First find Tridactyl's own Extension ID in `about:debugging#/runtime/this-firefox`, paste it under Save In's **Approved extensions**, and select **Allow**. Then run these two commands in Tridactyl's command line:
 
 ```
 :command savein jsb browser.runtime.sendMessage("{72d92df5-2aa0-4b06-b807-aa21767545cd}", {type: "DOWNLOAD", body: {version: 1, target: "activeTab", comment: "tridactyl"}})

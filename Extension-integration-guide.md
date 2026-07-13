@@ -29,9 +29,9 @@ The current protocol version is 1. Additive behavior is advertised through capab
 
 ## User authorization
 
-An integration cannot authorize itself. Before its first `DOWNLOAD`, instruct the user to add the calling extension's exact ID under **Save In → Advanced → External integrations → Allowed extension IDs**. Display `browser.runtime.id` in your own integration UI or documentation so the user can copy it; do not confuse this caller ID with Save In's destination ID.
+An integration cannot authorize itself. Before its first `DOWNLOAD`, instruct the user to paste the calling extension's exact ID under **Save In → Advanced → External integrations → Approved extensions** and select **Allow**. Display `browser.runtime.id` in your own integration UI or documentation so the user can copy it; do not confuse this caller ID with Save In's destination ID.
 
-The list is matched by exact, trimmed lines. If Save In returns `UNAUTHORIZED`, show a setup action with the caller ID and stop automatic retries. Authorization is checked before active-tab lookup and before the download pipeline runs. Save In also notifies the user and lists non-private rejected callers in Options with an Add action, so a legacy integration can be approved without manually copying its ID.
+The list is matched by exact, trimmed IDs. If Save In returns `UNAUTHORIZED`, show a setup action with the caller ID and stop automatic retries. Authorization is checked before active-tab lookup and before the download pipeline runs. Save In also notifies the user and lists non-private rejected callers under **Pending approval** with an **Approve** action, so a legacy integration can be approved without manually copying its ID.
 
 ## Hand off a direct URL
 

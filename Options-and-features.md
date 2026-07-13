@@ -46,6 +46,6 @@ See [[History]].
 
 ## Advanced and integrations
 
-Advanced settings include filename sanitization, fallback fetching, Firefox Referer rules, the persistent counter, backup/reset, and diagnostics. External extensions can use the Download API only after their exact caller ID is added to **Allowed extension IDs**; the empty default blocks all external downloads while leaving API discovery available. Rejected non-private callers appear below the allowlist with an **Add** button, attempt count, request kind, and last-seen time. The rejected URL is never stored. The options page can also expose experimental WebMCP tools to compatible in-browser agents.
+Advanced settings include filename sanitization, fallback fetching, Firefox Referer rules, the persistent counter, backup/reset, and diagnostics. External extensions can use the Download API only after their exact caller ID is entered under **Approved extensions** with **Allow**; approved IDs appear as removable rows, while an advanced line editor supports bulk changes. The empty default blocks all external downloads while leaving API discovery available. Rejected non-private callers appear under **Pending approval** with an **Approve** button, attempt count, request kind, and last-seen time. The rejected URL is never stored. The options page can also expose experimental WebMCP tools to compatible in-browser agents.
 
 See [[Integrations]], [[Firefox vs Chrome]], [[Authenticated downloads and request context]], and [[Troubleshooting and diagnostics]].
