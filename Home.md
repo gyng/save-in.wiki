@@ -12,8 +12,8 @@ Save In adds a configurable context menu for saving media, links, selections, pa
 - [[Page Sources]] — discovering and saving resources from a page
 - [[History]] — local records, filtering, columns, and export
 - [[Browser downloads]] — optional tracking and routing of ordinary downloads
-- [[Integrations]] — extension API, Foxy Gestures, and WebMCP
-- [[Webhooks]] — notify a user-configured HTTPS workflow after a Save In download starts
+- [[Integrations]] — webhooks, extension API, Foxy Gestures, and WebMCP
+  - [[Webhooks]] — notify a user-configured HTTPS workflow after a Save In download starts
 - [[Firefox vs Chrome]] — capability differences
 - [[Authenticated downloads and request context]] — cookies, Referer, fetch behavior, and limitations
 - [[Troubleshooting and diagnostics]] — logs and browser debugging

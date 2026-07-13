@@ -1,4 +1,4 @@
-How other extensions, scripts, and AI agents drive Save in. It listens on `browser.runtime.onMessageExternal` for other extensions and `onMessage` for same-extension callers, and — experimentally — registers [WebMCP](https://developer.chrome.com/docs/ai/webmcp) tools. External discovery is public to installed extensions, but downloads are denied unless the user allows the caller's extension ID.
+How user-configured webhooks, other extensions, scripts, and AI agents connect to Save In. External integrations are opt-in: webhooks are off by default, and extension-initiated downloads are denied unless the user allows the caller's extension ID. Save In listens on `browser.runtime.onMessageExternal` for other extensions and `onMessage` for same-extension callers, and — experimentally — registers [WebMCP](https://developer.chrome.com/docs/ai/webmcp) tools.
 
 Extension IDs are platform-specific:
 
