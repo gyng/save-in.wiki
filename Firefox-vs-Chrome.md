@@ -25,4 +25,4 @@ Firefox provides a real `window`; Chrome's service worker does not. Shared code 
 
 Content scripts use callback-style `chrome.*`, which works in both browsers. A script from an older extension instance can outlive an update, so failed messages are caught and retried where appropriate.
 
-See [[Manifest V3]], [[Browser downloads]], and [[Troubleshooting and diagnostics]].
+See [[Manifest V3]], [[Authenticated downloads and request context]], [[Browser downloads]], and [[Troubleshooting and diagnostics]].

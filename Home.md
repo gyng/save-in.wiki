@@ -14,6 +14,7 @@ Save In adds a configurable context menu for saving media, links, selections, pa
 - [[Browser downloads]] — optional tracking and routing of ordinary downloads
 - [[Integrations]] — extension API, Foxy Gestures, and WebMCP
 - [[Firefox vs Chrome]] — capability differences
+- [[Authenticated downloads and request context]] — cookies, Referer, fetch behavior, and limitations
 - [[Troubleshooting and diagnostics]] — logs and browser debugging
 - [[Manifest V3]] — contributor-facing architecture notes
 

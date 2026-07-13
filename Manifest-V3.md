@@ -25,6 +25,8 @@ Save In does not request `webRequest`, `webRequestBlocking`, or declarativeNetRe
 
 Cross-origin file fetching happens in an extension context with host permission, not in the content script. The retired content-script fetch option is no longer part of the product.
 
+See [[Authenticated downloads and request context]] for the differences between direct downloads and fetch-to-Blob downloads, including cookies, Referer, containers, and private browsing.
+
 ## Build and reviewability
 
 The TypeScript modules are bundled into one readable, non-minified file per execution target. Store builds and browser tests use the same staged bundle. No remotely hosted code is used.

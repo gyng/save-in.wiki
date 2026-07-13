@@ -48,4 +48,4 @@ See [[History]].
 
 Advanced settings include filename sanitization, fallback fetching, Firefox Referer rules, the persistent counter, backup/reset, and diagnostics. External extensions can use the Download API; the options page can expose experimental WebMCP tools to compatible in-browser agents.
 
-See [[Integrations]], [[Firefox vs Chrome]], and [[Troubleshooting and diagnostics]].
+See [[Integrations]], [[Firefox vs Chrome]], [[Authenticated downloads and request context]], and [[Troubleshooting and diagnostics]].
