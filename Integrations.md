@@ -15,9 +15,10 @@ User-configurable recipes are collected on this page. If you maintain another ex
 
 Save In can send a versioned JSON notification to a user-configured HTTPS
 endpoint after a direct, non-private Save In download starts. Webhooks are off
-by default and do not run for ordinary browser downloads or external Download
-API requests. See the dedicated [[Webhooks]] guide for setup, payload fields,
-delivery guarantees, privacy limits, and troubleshooting.
+by default and do not run for automatic Page Sources saves, ordinary browser
+downloads, or external Download API requests. See the dedicated [[Webhooks]]
+guide for setup, payload fields, delivery guarantees, privacy limits, and
+troubleshooting.
 
 ---
 
@@ -169,37 +170,43 @@ Read the schema, validate paths/rules, and apply config — the basis for script
 
 - `GET_SCHEMA` → `{ version, options: [{ name, type, default, description }] }`. Read-only.
 - `VALIDATE` `{ paths?, filenamePatterns? }` → `{ pathErrors, ruleErrors, menuPreview }`. Dry-run, read-only.
-- `GET_KEYWORDS` → `{ variables, matchers }` — the `:variables:` (paths/filenames) and clause matchers (`fileext`, `into`, `capture`, … for Dynamic Downloads rules).
+- `GET_KEYWORDS` → path variables, routing matchers, automatic-source matchers, and supported source kinds.
+- `GET_GRAMMARS` → the EBNF, semantic constraints, option name, and examples for the directory and unified routing languages. Read-only.
+- `GET_CONFIG` → the complete saved configuration in apply-ready form. **Same-extension only** — not reachable via `onMessageExternal`.
 - `APPLY_CONFIG` `{ config: { name: value } }` → `{ applied, rejected }`. Validated against the schema (unknown keys and type mismatches rejected). **Same-extension only** — not reachable via `onMessageExternal`.
 
 ---
 
 ## AI agents (WebMCP, experimental)
 
-In a [WebMCP](https://developer.chrome.com/docs/ai/webmcp)-capable Chrome, the options page registers five tools an in-browser agent can call.
+In a [WebMCP](https://developer.chrome.com/docs/ai/webmcp)-capable browser, the options page registers seven tools an in-browser agent can call.
 
-| Tool                      | Purpose                                                    | Input                                  |
-| ------------------------- | ---------------------------------------------------------- | -------------------------------------- |
-| `save_in_get_schema`      | List every option with its type, default, and description  | `{}`                                   |
-| `save_in_list_vocabulary` | List `:variables:` and Dynamic Downloads matchers          | `{}`                                   |
-| `save_in_validate_config` | Dry-run paths/rules and optionally trace a sample download | `{ paths?, filenamePatterns?, info? }` |
-| `save_in_apply_config`    | Validate and store a partial configuration                 | `{ config: { optionName: value } }`    |
-| `save_in_download`        | Save a URL through the normal routing/rename pipeline      | `{ url, pageUrl?, comment? }`          |
+| Tool                      | Purpose                                                       | Input                                                      |
+| ------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
+| `save_in_get_schema`      | List every option with its type, default, and description     | `{}`                                                       |
+| `save_in_get_config`      | Read the complete saved configuration in apply-ready form     | `{}`                                                       |
+| `save_in_list_vocabulary` | List variables, matchers, automatic matchers, and source kinds | `{}`                                                       |
+| `save_in_get_grammars`    | Read both editable configuration grammars                     | `{}`                                                       |
+| `save_in_validate_config` | Dry-run paths/rules and optionally trace representative input | `{ paths?, filenamePatterns?, info?, automaticCandidate? }` |
+| `save_in_apply_config`    | Validate and store a partial configuration                    | `{ config: { optionName: value } }`                        |
+| `save_in_download`        | Save a URL through the normal routing/rename pipeline         | `{ url, pageUrl?, comment? }`                              |
 
 ### Connect
 
 1. In Chrome, enable `chrome://flags/#enable-webmcp-testing` and relaunch. Origin-trial builds can use their trial enrollment instead.
 2. Open Save In's options page and keep the tab open.
-3. Under Advanced → External integrations → WebMCP, confirm `Active — 5 tools registered`.
+3. Under Advanced → External integrations → WebMCP, confirm `Active — 7 tools registered`.
 4. Point your in-browser agent at the tab.
 
 Ask in plain language — e.g. _"sort my downloads into folders by website and date, number each file, and notify me only on failures."_ The recommended flow is:
 
 1. `save_in_get_schema`
-2. `save_in_list_vocabulary`
-3. `save_in_validate_config`
-4. Fix any `pathErrors` or `ruleErrors`
-5. `save_in_apply_config`
+2. `save_in_get_config`
+3. `save_in_list_vocabulary`
+4. `save_in_get_grammars`
+5. `save_in_validate_config`
+6. Fix any `pathErrors` or `ruleErrors`
+7. `save_in_apply_config`
 
 Example validation input for a positive `fileext` trace:
 
@@ -220,7 +227,7 @@ Use `srcUrl` for `fileext` matching. If the sample only has `url`, use the `urlf
 
 For manual debugging, `document.modelContext.executeTool(tool, args)` expects `args` as a JSON string. Chrome may also return structured results as JSON text, so debugging clients should decode either form. Normal agents handle this transport detail themselves.
 
-The tools are annotated so agents can distinguish read-only operations from config/download mutations and inputs that may contain untrusted page data. The API is still subject to change and the tools remain available only while the options tab is open.
+The tools are annotated so agents can distinguish read-only operations from config/download mutations and inputs that may contain untrusted page data. `save_in_get_config` returns the complete saved configuration, including destinations, routing rules, approved extension IDs, and webhook details. Save In adds no separate consent step; the browser or agent applies its normal access and confirmation policy. The API is still subject to change and the tools remain available only while the options tab is open.
 
 ---
 
@@ -230,4 +237,5 @@ The tools are annotated so agents can distinguish read-only operations from conf
 - The allowlist is empty by default. Only add extensions you trust to choose URLs and initiate downloads through Save In's configured routing and fetch behavior.
 - Rejected non-private callers appear in a bounded local review list; Save In stores only caller ID, request kind, count, and time—not the rejected URL. Private-window rejections leave no review item or notification.
 - `APPLY_CONFIG` is deliberately internal-only.
+- WebMCP tools can read the complete configuration, apply settings, and start downloads while Options is open. Their annotations are browser hints, not a Save In authorization prompt.
 - No `externally_connectable` block, so **web pages** can't message Save in directly — only extensions can.

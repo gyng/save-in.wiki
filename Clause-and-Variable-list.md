@@ -34,6 +34,7 @@ Rules are evaluated from top to bottom. Every matcher in a rule must match, and 
 | `fileext:` | Historical source-URL extension matcher |
 | `urlfileext:` | Extension derived from the best available source/final URL |
 | `mediatype:` | `image`, `video`, or `audio` when known |
+| `sourcekind:` | Page Sources category: `image`, `video`, `audio`, `stream`, `document`, or `link` |
 | `mime:` / `contenttype:` | Normalized Content-Type, such as `application/pdf`; parameters are removed and matching may require a HEAD request |
 
 Example:
@@ -41,6 +42,17 @@ Example:
 ```text
 fileext/i: jpg|jpeg|png
 into: images/:pagedomain:/:filename:
+```
+
+Automatic Page Sources rules use the same grammar. They must match the
+synthetic `AUTO` context and include at least one page matcher and one source
+matcher, for example:
+
+```text
+context: ^auto$
+pagedomain: ^example\.com$
+sourcekind: ^image$
+into: automatic/:pagedomain:/
 ```
 
 ## Variables

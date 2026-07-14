@@ -97,8 +97,8 @@ unknown fields so future compatible additions do not break a workflow.
   after eight seconds.
 - Failed requests are not retried and never change the download result.
 - Private-window activity never triggers a webhook.
-- Ordinary browser-owned downloads and requests from the external Download API
-  do not trigger webhooks.
+- Automatic Page Sources saves, ordinary browser-owned downloads, and requests
+  from the external Download API do not trigger webhooks.
 
 Firefox versions that expose built-in data-transmission permissions request the
 categories needed by the selected fields when the user turns webhooks on. Save
