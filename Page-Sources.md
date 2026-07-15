@@ -42,6 +42,29 @@ Some media players expose only a `blob:` URL, encrypted media, or a manifest ass
 - Right-click an entry to use the normal Save In destination menu.
 - Copy one URL or all URLs in the current filtered result set.
 
+### Save a selection
+
+Use each result's checkbox or **Select filtered** to build a batch. Selections
+remain active when filters change, and the selection bar reports sources hidden
+by the current filter. **Save selected** submits the downloads one at a time; a
+batch larger than 20 sources asks for confirmation. Requests Save In rejects
+remain selected for retry. The started count means Save In accepted those
+requests, while completion and failures appear later in History.
+
+### Create an automatic rule
+
+Open a result's **More actions** menu and choose **Create automatic rule**.
+Save In opens Routing rules with a disabled draft scoped to the page root
+domain, source root domain, and source kind. Review the destination, enable the
+rule, and select **Apply**. Drafts are not created from private tabs because the
+draft would otherwise persist private browsing data.
+
+Use `context: auto` with page and source conditions to match automatic
+downloads. The first matching rule sets the save location. Ordinary routing
+rules without an explicit automatic context are ignored during unattended
+discovery. The master switch, live/private controls, and per-page maximum remain
+under **Options → Page Sources → Automatically save page sources**.
+
 File size is best-effort. Many servers omit `Content-Length`, reject HEAD requests, use compression/ranges, or generate content dynamically.
 
 ## Privacy and performance

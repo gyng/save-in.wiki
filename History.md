@@ -26,6 +26,14 @@ Older entries remain readable even when they predate newer fields.
 - Use pagination to move through large histories.
 - Hover timestamps for relative-time context; exported timestamps use ISO-compatible values.
 - Open a completed download in its containing folder when the browser still knows the download ID.
+- Copy the requested saved path beneath the browser's Downloads folder. This is
+  not an absolute operating-system path.
+- Copy the original source URL. Shortcut-backed saves retain the media, link,
+  or page URL instead of exposing a temporary blob or data URL.
+
+Private activity is excluded from Save In History. **Show in folder** is
+best-effort because a browser may forget a completed download or the file may
+have moved.
 
 ## Export and deletion
 

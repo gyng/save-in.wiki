@@ -10,6 +10,8 @@ Define directories relative to the browser's default download directory. Use the
 - Drop on the middle zone of a row to nest beneath it.
 - Add `---` for a separator and `>name` for a submenu.
 - Add `// comment` for rule metadata or `// (alias: Label)` for display text.
+- Use **Always ask where to save** on one row when only that destination should
+  open Save As. In text mode, this is stored as `// (dialog: true)` metadata.
 - Use the live variable list to insert path variables.
 
 WebExtensions cannot normally save outside the default download directory. A symlink inside that directory can point elsewhere, provided the target already exists.
@@ -17,6 +19,17 @@ WebExtensions cannot normally save outside the default download directory. A sym
 ## Save behavior
 
 Save media, links, selections, pages, and supported tab-strip targets. Configure link preference, save-dialog conditions, duplicate handling, shortcut-file formats, notifications, context-menu access keys, and the click-to-save gesture.
+
+Set **Recent locations** to show zero to five successfully used explicit
+destinations in the context menu. Recent locations survive background restarts,
+preserve destination-specific Save As behavior, and exclude private-window and
+rule-selected destinations.
+
+Under **Save as shortcuts**, **Save a source link beside downloaded media**
+creates a shortcut next to media saved from the context menu or manually from
+Page Sources. It uses the selected shortcut format and routed media name. The
+sidecar bypasses routing, Save As, webhooks, and History so the media download
+remains the primary operation.
 
 Tab-strip context menus work in Firefox and Chrome 150+. Older supported Chrome versions omit them.
 
@@ -34,13 +47,18 @@ See [[Browser downloads]].
 
 ## Page Sources
 
-The Page Sources panel discovers page media, images, documents, and links. It supports filtering, type facets, sorting, previews, URL copying, direct saving, and Save In context-menu actions.
+The Page Sources panel discovers page media, images, documents, and links. It
+supports filtering, type facets, sorting, previews, URL copying, direct or batch
+saving, automatic-rule drafts, and Save In context-menu actions.
 
 See [[Page Sources]].
 
 ## History
 
-History records saves locally with status, path, source, initiation context, mechanism, menu/rule metadata, and useful variables. Filter, sort, select a date range, choose columns, paginate, open completed files, or export comprehensive JSON/CSV/TSV data.
+History records saves locally with status, path, source, initiation context,
+mechanism, menu/rule metadata, and useful variables. Filter, sort, select a date
+range, choose columns, paginate, reveal completed files, copy saved paths or
+source URLs, or export comprehensive JSON/CSV/TSV data.
 
 See [[History]].
 

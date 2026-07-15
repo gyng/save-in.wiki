@@ -55,6 +55,11 @@ sourcekind: ^image$
 into: automatic/:pagedomain:/
 ```
 
+Use `context: auto` with page and source conditions to match automatic
+downloads. The first eligible complete match sets the save location. Ordinary
+rules without an explicit automatic context are not considered for unattended
+Page Sources saves.
+
 ## Variables
 
 Variables may be used in menu directories and output paths. Some values are unavailable for saves that did not originate from a page; unavailable values expand to an empty string.
@@ -122,3 +127,4 @@ Network-derived variables may add latency and can be blank when a server rejects
 | `>submenu` | Submenu heading; add one `>` per nesting level |
 | `images // comment` | Comment used by `comment:` rules |
 | `images // (alias: Pictures)` | Display alias while retaining the real directory |
+| `images // (dialog: true)` | Always open Save As for this destination |
