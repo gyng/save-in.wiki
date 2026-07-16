@@ -21,6 +21,7 @@ Rules are evaluated from top to bottom. Every matcher in a rule must match, and 
 | --- | --- |
 | `context:` | How saving started, such as media, link, selection, page, click, tab, or browser download |
 | `menuindex:` | Selected Save In menu position |
+| `directory:` | Folder picked from the Save In menu. Matches by name, where `menuindex:` matches by position — inserting a folder renumbers every index. Empty for click to save and automatic saves, which pick no folder. |
 | `comment:` | Comment attached to the selected menu item or external request |
 | `pageurl:` / `pagedomain:` / `pagerootdomain:` | Page URL, hostname, or root domain |
 | `pagetitle:` | Current tab title when available |

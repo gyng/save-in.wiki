@@ -31,7 +31,35 @@ Page Sources. It uses the selected shortcut format and routed media name. The
 sidecar bypasses routing, Save As, webhooks, and History so the media download
 remains the primary operation.
 
+**Quick save** saves straight to the default destination without opening the
+folder list. **Show only Quick save in the context menu** goes further and
+removes the **Save In** submenu entirely, which is the only way to reach a save
+in one click: browsers collapse an extension's items into a submenu as soon as
+there is more than one. The trade is the rest of the menu — the folder list,
+**Last used**, and the other actions go with it.
+
+**Always save to the default destination** stops click to save reusing whichever
+folder you last picked from the menu. It resolves the same destination Quick save
+does, so the two agree. A matching routing rule still wins.
+
+**Add an extension when the filename has none** derives one from the server's
+`Content-Type`, so an extensionless CDN or query-suffixed URL stops saving as a
+file your system will not open. It is **off by default**: it is the one setting
+that renames a save you did not ask it to rename, and answering it costs a
+request to the site. It only uses a type Save In recognizes — an unknown type,
+including the `application/octet-stream` a server sends when it does not know
+either, leaves the name alone rather than inventing an extension for it.
+
+Whitespace is trimmed from both ends of every folder and filename, including
+non-breaking and other Unicode spaces. Browsers reject a path component that
+begins or ends with whitespace, so such a save would otherwise fail or quietly
+drop the folder; a component made only of whitespace becomes the replacement
+character. Whitespace inside a name is untouched.
+
 Tab-strip context menus work in Firefox and Chrome 150+. Older supported Chrome versions omit them.
+
+Shortcut formats that produce a `.url` or `.desktop` filename are unavailable on
+Firefox, which refuses to save them. See [[Firefox vs Chrome]].
 
 ## Routing and renaming
 
