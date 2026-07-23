@@ -12,13 +12,17 @@ Define directories relative to the browser's default download directory. Use the
 - Add `// comment` for rule metadata or `// (alias: Label)` for display text.
 - Use **Always ask where to save** on one row when only that destination should
   open Save As. In text mode, this is stored as `// (dialog: true)` metadata.
+- Give a row an access key with `// (key: i)`, or a post-save tab action with
+  `// (tab: close)` or `// (tab: return)` — close or re-activate the tab the
+  save came from once the browser accepts it. Save In 4.1 adds the matching
+  `// (after: close-tab)` and `// (after: return-tab)` spellings.
 - Use the live variable list to insert path variables.
 
 WebExtensions cannot normally save outside the default download directory. A symlink inside that directory can point elsewhere, provided the target already exists.
 
 ## Save behavior
 
-Save media, links, selections, pages, and supported tab-strip targets. Configure link preference, save-dialog conditions, duplicate handling, shortcut-file formats, notifications, context-menu access keys, and the click-to-save gesture.
+Save media, links, selections, pages, and supported tab-strip targets. Configure link preference, save-dialog conditions, duplicate handling, shortcut-file formats, notifications, context-menu access keys, and the click-to-save gesture. Since Save In 4.1 this expands to multiple configurable gestures — modifier plus left, middle, right, back, forward, double-left, or long-left click, with a configurable long-press hold — and routing rules can tell them apart with the `gesture:` matcher.
 
 Set **Recent locations** to show zero to five successfully used explicit
 destinations in the context menu. Recent locations survive background restarts,
@@ -63,7 +67,7 @@ Firefox, which refuses to save them. See [[Firefox vs Chrome]].
 
 ## Routing and renaming
 
-Dynamic rules can rename files or route them based on page, source, filename, media, menu, and initiation context. Use the rule builder and template library for common cases, or edit text directly. The last-download panel shows current test data and live variables.
+Dynamic rules can rename files or route them based on page, source, filename, media, menu, and initiation context. Since Save In 4.1 a rule can also end in `exclude: true` to stop matching saves without downloading, or add `after: close-tab` to close the save's source tab once the browser accepts it. Use the rule builder and template library for common cases, or edit text directly. The last-download panel shows current test data and live variables.
 
 See [[Clause and Variable list]].
 

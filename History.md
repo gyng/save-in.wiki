@@ -1,13 +1,13 @@
 # History
 
-Save In History is stored locally on the current browser profile, up to 10,000 entries.
+Save In History is stored locally on the current browser profile. Since Save In 4.1, completed-entry retention is configurable from 0 to 10,000; active saves stay visible until they finish, and lowering the limit asks for confirmation before older completed entries are pruned.
 
 ## Recorded information
 
 Depending on how the save started, an entry can include:
 
 - Initiated and saved timestamps
-- Status and browser error
+- Status and browser error, including saves a routing rule excluded (Save In 4.1)
 - Final path, filename, folder, source and page URL
 - Media/download type
 - Selected menu item, index, comment, and initiation context
@@ -30,8 +30,15 @@ Older entries remain readable even when they predate newer fields.
   not an absolute operating-system path.
 - Copy the original source URL. Shortcut-backed saves retain the media, link,
   or page URL instead of exposing a temporary blob or data URL.
+- Undo a save to remove the downloaded file and mark the entry undone, or Move
+  a completed save to a different destination. Since Save In 4.1, Move commits the updated
+  entry before removing the original file, and an interrupted move is
+  recovered or reported after a background restart.
+- **Debug this save** *(Save In 4.1)* loads the entry's recorded fields into
+  the Route debugger and tests them against the rules currently in the editor.
 
-Private activity is excluded from Save In History. **Show in folder** is
+Private activity is excluded from Save In History unless the off-by-default
+**Remember private browsing activity** option (Save In 4.1) admits it. **Show in folder** is
 best-effort because a browser may forget a completed download or the file may
 have moved.
 

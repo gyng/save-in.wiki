@@ -74,9 +74,11 @@ await browser.runtime.sendMessage(SAVE_IN_ID, {
 
 Save In uses the sender's tab when available; background callers resolve the active tab in the last-focused window. An explicit `url` always takes precedence.
 
+Since Save In 4.1, a user rule ending in `after: close-tab` may close the tab an `activeTab` request selected, after the browser accepts the save and only when the tab still shows the saved URL. An explicit-URL request never closes any tab.
+
 ## Batches
 
-Send one `DOWNLOAD` request per URL. Use a small concurrency limit or sequential requests rather than flooding the service worker. Each successful response acknowledges only that item. Keep item-level failures visible to the user and do not retry protocol errors indefinitely.
+Send one `DOWNLOAD` request per URL. Use a small concurrency limit or sequential requests rather than flooding the service worker. Each successful response acknowledges only that item's request — the user's routing rules may still exclude it or skip it as unmatched, and download failures surface asynchronously in Save In's History and notifications. Since Save In 4.1, the `url` echoed in the response is the WHATWG-canonical form of the requested URL, which can differ from the caller's spelling; correlate requests yourself rather than string-comparing the echo. Keep item-level failures visible to the user and do not retry protocol errors indefinitely.
 
 ## Download ownership
 

@@ -169,8 +169,8 @@ Like other WebExtensions, Tridactyl cannot invoke this binding from browser-rest
 Read the schema, validate paths/rules, and apply config — the basis for scripted and AI-assisted setup.
 
 - `GET_SCHEMA` → `{ version, options: [{ name, type, default, description }] }`. Read-only.
-- `VALIDATE` `{ paths?, filenamePatterns? }` → `{ pathErrors, ruleErrors, menuPreview }`. Dry-run, read-only.
-- `GET_KEYWORDS` → path variables, routing matchers, automatic-source matchers, and supported source kinds.
+- `VALIDATE` `{ paths?, filenamePatterns? }` → `{ pathErrors, ruleErrors, menuPreview }`. Dry-run, read-only. Since Save In 4.1, traces additionally report each rule's `outcome` and the selected rule's `selectedOutcome` and `selectedTabAction` for `exclude: true` and `after: close-tab` rules.
+- `GET_KEYWORDS` → path variables, routing matchers, since Save In 4.1 the routing action clauses (`exclude: true`, `after: close-tab`), automatic-source matchers, and supported source kinds.
 - `GET_GRAMMARS` → the EBNF, semantic constraints, option name, and examples for the directory and unified routing languages. Read-only.
 - `GET_CONFIG` → the complete saved configuration in apply-ready form. **Same-extension only** — not reachable via `onMessageExternal`.
 - `APPLY_CONFIG` `{ config: { name: value } }` → `{ applied, rejected }`. Validated against the schema (unknown keys and type mismatches rejected). **Same-extension only** — not reachable via `onMessageExternal`.
